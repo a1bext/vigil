@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vigil · Sign-in activity</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header><div class="wrap top">
+    <a class="brand" href="#activity"><img src="/favicon.svg" alt="">Vigil</a>
+    <nav aria-label="Workspace"><a href="#activity" id="navA"><i data-icon="pulse"></i>Activity</a><a href="#model" id="navM"><i data-icon="chart"></i>Model report</a></nav>
+    <span class="mode" id="mode"><b></b>Local demo</span>
+  </div></header>
+  <main class="wrap">
+    <div id="load" role="status">Loading sign-ins…</div>
+    <section id="activity" hidden>
+      <div class="headline">
+        <div><h1>Sign-in activity</h1><p>10–16 Dec 2026 &nbsp;·&nbsp; UTC &nbsp;·&nbsp; Synthetic data</p></div>
+        <div class="actions"><button id="export"><i data-icon="download"></i>Export CSV</button><button class="primary" id="simulate"><i data-icon="plus"></i>Simulate sign-in</button></div>
+      </div>
+      <div id="summary" class="card summary"></div>
+      <div class="workspace">
+        <section class="card inbox">
+          <div class="titlebar"><h2>Review queue</h2><label class="search"><i data-icon="search"></i><input type="search" id="search" placeholder="Search events" aria-label="Search by name, country, device or event ID"></label></div>
+          <div class="filters" id="filters" role="group" aria-label="Event filters"></div>
+          <div class="tablewrap"><table><thead><tr><th>Account</th><th class="location">Location</th><th>Risk score</th><th>Time <span>UTC</span></th><th aria-label="Open"></th></tr></thead><tbody id="rows"></tbody></table></div>
+          <div id="pager"></div>
+        </section>
+        <aside id="detail" aria-label="Selected sign-in" class="card" tabindex="-1"></aside>
+      </div>
+    </section>
+    <section id="model" hidden>
+      <div class="headline"><div><h1>Model report</h1><p>Logistic regression &nbsp;·&nbsp; Synthetic data &nbsp;·&nbsp; Chronological split</p></div><a class="btn" href="#activity">Back to activity</a></div>
+      <div id="modelBody"></div>
+    </section>
+    <footer><span>Vigil &nbsp; / &nbsp; Synthetic sign-in lab</span><span id="storage"></span></footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="formTitle"><form id="form">
+    <div class="titlebar"><h2 id="formTitle">Simulate sign-in</h2><button type="button" class="icon" id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p>Try a new device, a different country or a change in routine. Simulations use 16 Dec 2026.</p>
+    <label>Account<select id="user" name="user"></select></label>
+    <p class="hint" id="usual"></p>
+    <div class="pair"><label>Location<select name="country" id="country"></select></label><label>Device<select name="device" id="device"></select></label></div>
+    <div class="pair"><label>Hour (UTC)<select id="hour" name="hour"></select></label><label>Failures in 15 min<input id="failures" name="failures" type="number" min="0" max="100" step="1" required value="0"></label></div>
+    <div class="actions"><button type="button" id="unusual">Try unusual activity</button><button type="submit" class="primary">Score sign-in</button></div>
+    <p class="error" role="alert" id="formError"></p>
+  </form></dialog>
+  <div hidden role="status" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
