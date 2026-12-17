@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vigil · Sign-in activity</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM0IiBoZWlnaHQ9IjM0IiByeD0iMTAiIGZpbGw9IiM1MzViZmYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Im04IDExIDkgMTYgMTAtMThNMTYgMTFsMiA0Ii8+PGNpcmNsZSBjeD0iMjYuNSIgY3k9IjI0IiByPSIyLjMiIGZpbGw9IiM5YWZhZDYiLz48L3N2Zz4K">
+  <style>:root {
+  --bg: #f4f6fb;
+  --ink: #151e34;
+  --muted: #616e85;
+  --line: #e1e6f0;
+  --indigo: #5049e6;
+  --wash: #f0f1ff;
+  --green: #087658;
+  --red: #b42f45;
+  --mono: ui-monospace,Consolas,"Liberation Mono",monospace;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none!important;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.wrap {
+  max-width: 1340px;
+  width: 92%;
+  margin: auto;
+}
+header {
+  background: #11192c;
+  color: #fff;
+}
+.top,.brand,nav,nav a,.mode,.actions,.headline,.titlebar,.filters,.line,.search,button,.btn,.inline,#pager,footer,.signal,.person,.tag,.metric-label,.legend {
+  display: flex;
+  align-items: center;
+}
+.top {
+  height: 70px;
+  gap: 56px;
+}
+a {
+  color: var(--indigo);
+  text-decoration: none;
+}
+.brand {
+  font-size: 24px;
+  font-weight: 730;
+  letter-spacing: -1px;
+  gap: 9px;
+  color: white;
+}
+.brand img {
+  width: 34px;
+}
+nav {
+  gap: 32px;
+  height: 100%;
+}
+nav a {
+  font-weight: 550;
+  font-size: 14px;
+  color: #b6bfd4;
+  height: 100%;
+  gap: 9px;
+  position: relative;
+}
+nav a:hover,nav a.active {
+  color: white;
+}
+nav a.active:after {
+  content: '';
+  height: 3px;
+  border-radius: 3px;
+  background: #928cff;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+.mode {
+  margin-left: auto;
+  gap: 9px;
+  color: #d8deeb;
+  font-size: 12px;
+  letter-spacing: .15px;
+}
+.mode b,.legend b,.dot {
+  display: inline-block;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #6de2b5;
+  box-shadow: 0 0 0 4px #6de2b51a;
+}
+i {
+  display: inline-flex;
+  font-style: normal;
+  flex: none;
+}
+i svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+h1,h2,h3,p {
+  margin: 0;
+}
+h1 {
+  font-size: 31px;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+h2 {
+  font-size: 18px;
+  letter-spacing: -.42px;
+}
+h3 {
+  font-size: 14px;
+  font-weight: 650;
+}
+p,small,footer,.sub {
+  color: var(--muted);
+}
+p {
+  line-height: 1.55;
+}
+.headline,.titlebar,.line,#pager,footer {
+  justify-content: space-between;
+  gap: 12px;
+}
+.headline {
+  margin: 33px 0 23px;
+}
+.headline p {
+  margin-top: 6px;
+  font-size: 13px;
+}
+.actions {
+  gap: 10px;
+}
+button,input,select,.btn {
+  font: inherit;
+  color: inherit;
+}
+button,.btn {
+  justify-content: center;
+  gap: 8px;
+  background: white;
+  cursor: pointer;
+  border: 1px solid #d8deeb;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 15px;
+  min-height: 40px;
+  box-shadow: 0 1px 2px #10182e08;
+  white-space: nowrap;
+}
+button:hover,.btn:hover {
+  background: #f6f7fa;
+  border-color: #b6bfd4;
+}
+:focus-visible {
+  outline: 3px solid #9391fd;
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+button.primary {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: white;
+}
+button.primary:hover {
+  background: #4338c4;
+}
+button.icon {
+  padding: 0;
+  width: 32px;
+  min-height: 32px;
+}
+.card,dialog {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 2px 4px #1e2b4b04,0 4px 12px #1e2b4b03;
+  min-width: 0;
+}
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 2.3fr;
+  align-items: center;
+  margin-bottom: 23px;
+  padding: 20px 0;
+}
+.metric,.volume {
+  padding: 0 clamp(15px,1.95vw,30px);
+  min-width: 0;
+}
+.summary>*+* {
+  border-left: 1px solid var(--line);
+}
+.metric-label {
+  gap: 8px;
+  color: #49566e;
+  font-weight: 550;
+  font-size: 13px;
+}
+.metric-label i {
+  color: var(--indigo);
+}
+.metric:nth-child(2) i {
+  color: #da7240;
+}
+.metric:nth-child(3) i {
+  color: #099975;
+}
+.metric strong {
+  font-size: 33px;
+  letter-spacing: -1.2px;
+  display: block;
+  margin: 6px 0 2px;
+  line-height: 1.2;
+}
+.metric small {
+  font-size: 12px;
+}
+.volume .line {
+  font-size: 12px;
+  color: #546078;
+}
+.volume strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+.legend {
+  gap: 6px;
+  font-size: 11px;
+}
+.legend b {
+  border-radius: 2px;
+  box-shadow: none;
+  width: 8px;
+  height: 8px;
+  background: #7774ef;
+}
+.legend b:last-of-type {
+  background: #f4a367;
+  margin-left: 8px;
+}
+.bars {
+  height: 68px;
+  margin-top: 9px;
+  display: flex;
+  gap: 4px;
+  background: repeating-linear-gradient(to top,#eef1f7 0,#eef1f7 1px,transparent 1px,transparent 33%);
+}
+.bars div {
+  flex: 1;
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  padding: 0 4px;
+}
+.bars span {
+  display: flex;
+  align-items: end;
+  flex: 1;
+  min-width: 1px;
+  background: #7774ef;
+  border-radius: 3px 3px 0 0;
+  overflow: hidden;
+}
+.bars span:hover {
+  background: var(--indigo);
+}
+.bars em {
+  width: 100%;
+  background: #f4a367;
+}
+.ticks {
+  display: flex;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+.ticks span {
+  text-align: center;
+  flex: 1;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0,1.92fr) minmax(335px,1fr);
+  gap: 21px;
+  align-items: start;
+}
+.inbox {
+  overflow: hidden;
+}
+.inbox .titlebar {
+  padding: 20px 21px 13px;
+}
+.search {
+  height: 35px;
+  gap: 7px;
+  color: var(--muted);
+  border: 1px solid #dbe0eb;
+  border-radius: 8px;
+  padding: 0 11px;
+  width: 195px;
+}
+.search:focus-within {
+  border-color: var(--indigo);
+}
+.search input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 13px;
+}
+.search input::placeholder {
+  color: #7d899f;
+}
+.filters {
+  gap: 21px;
+  padding: 0 21px;
+  border-bottom: 1px solid var(--line);
+}
+.filters button {
+  color: var(--muted);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 42px;
+  padding: 0 1px;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-size: 13px;
+}
+.filters button.active {
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+.filters span {
+  background: #f0f2f7;
+  color: #5f6d84;
+  font-size: 11px;
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+.filters .active span {
+  background: #eaeaff;
+  color: #5047c9;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+th,td {
+  padding: 0 9px;
+  height: 65px;
+  border-bottom: 1px solid #e9edf4;
+  font-size: 13px;
+  font-weight: 400;
+}
+th {
+  height: 37px;
+  background: #f8f9fc;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .65px;
+  font-weight: 600;
+}
+th span {
+  font-size: 9px;
+}
+th:first-child,td:first-child {
+  padding-left: 21px;
+}
+td:last-child {
+  color: #93a0b5;
+  width: 32px;
+  padding-right: 16px;
+}
+tbody tr {
+  cursor: pointer;
+}
+tr.selected {
+  background: #f0f2ff;
+  box-shadow: inset 3px 0 var(--indigo);
+}
+tr.selected td:last-child {
+  color: var(--indigo);
+}
+tbody tr:hover {
+  background: #f6f7ff;
+}
+.person {
+  gap: 11px;
+}
+.person button,.textlink {
+  background: none;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  min-height: 0;
+  font-weight: 600;
+}
+.person button:hover,.textlink:hover {
+  background: none;
+  color: var(--indigo);
+}
+.avatar {
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 650;
+  flex-shrink: 0;
+}
+td small,.person small {
+  display: block;
+  font-size: 11.5px;
+  margin-top: 2px;
+}
+.tag {
+  border-radius: 6px;
+  padding: 3px 8px;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  background: #e4f7ee;
+  color: #097653;
+  width: fit-content;
+}
+.dot {
+  height: 6px;
+  width: 6px;
+  background: currentColor;
+  box-shadow: none;
+}
+.critical {
+  background: #fdebee;
+  color: #be2942;
+}
+.elevated {
+  background: #fff0dd;
+  color: #a9580a;
+}
+.neutral {
+  background: #edf0f6;
+  color: #556783;
+}
+#pager {
+  padding: 14px 21px;
+  font-size: 12px;
+  color: var(--muted);
+}
+#pager div {
+  display: flex;
+  gap: 7px;
+}
+#detail {
+  padding: 21px 22px 20px;
+}
+#detail:focus {
+  outline: 0;
+}
+.eventid {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+#detail .person {
+  margin: 21px 0 17px;
+}
+#detail .person strong {
+  font-size: 16px;
+  letter-spacing: -.25px;
+}
+#detail .avatar {
+  width: 42px;
+  height: 42px;
+  font-size: 14px;
+}
+#detail .person small {
+  font-size: 12px;
+}
+#detail .tag {
+  margin-left: auto;
+}
+.risk {
+  background: #f7f8fc;
+  padding: 15px 16px;
+  border-radius: 10px;
+}
+.risk .line {
+  font-size: 13px;
+  color: #46526a;
+}
+.risk strong {
+  font-size: 23px;
+  line-height: 1.25;
+  color: var(--ink);
+  letter-spacing: -.7px;
+}
+.risk small {
+  font-size: 12px;
+  margin-left: 4px;
+}
+.track {
+  background: #e3e7f1;
+  height: 7px;
+  border-radius: 5px;
+  position: relative;
+  margin: 11px 0 8px;
+}
+.track div {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--green);
+}
+.track .high {
+  background: #ea5b6b;
+}
+.track .medium {
+  background: #efa553;
+}
+.track b {
+  position: absolute;
+  bottom: -3px;
+  width: 2px;
+  height: 13px;
+  background: #444d69;
+  box-shadow: 0 0 0 1px white;
+}
+.risk p {
+  font-size: 11.5px;
+}
+#detail h3 {
+  margin: 20px 0 13px;
+}
+.signal {
+  gap: 11px;
+  margin: 12px 0;
+}
+.signal>i {
+  background: #f0f1ff;
+  color: #5751d3;
+  padding: 8px;
+  border-radius: 9px;
+}
+.signal strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.signal p {
+  font-size: 12px;
+}
+.signal b {
+  font: 12px var(--mono);
+  margin-left: auto;
+  color: #5e6980;
+}
+details {
+  margin: 14px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+summary {
+  cursor: pointer;
+  color: var(--indigo);
+  font-weight: 550;
+}
+details p {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+#review {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 17px;
+  display: flex;
+  gap: 9px;
+}
+#review button {
+  flex: 1;
+  padding: 0 7px;
+}
+.empty {
+  padding: 48px 22px;
+  text-align: center;
+  color: var(--muted);
+  white-space: normal;
+}
+footer {
+  font-size: 11.5px;
+  padding: 22px 0 32px;
+}
+dialog {
+  width: min(465px,95%);
+  padding: 25px;
+  color: var(--ink);
+  box-shadow: 0 20px 60px #10152f30;
+}
+dialog::backdrop {
+  background: #111a3659;
+  backdrop-filter: blur(3px);
+}
+dialog p {
+  font-size: 13px;
+  margin-top: 10px;
+}
+dialog label {
+  display: block;
+  font-weight: 550;
+  font-size: 13px;
+  margin-top: 18px;
+}
+select,form input {
+  width: 100%;
+  font-weight: 400;
+  border: 1px solid #cad1e2;
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 5px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.hint {
+  font-size: 12px;
+  padding: 10px 12px;
+  background: var(--wash);
+  border-radius: 6px;
+  color: #47469a;
+}
+dialog .actions {
+  margin-top: 25px;
+  justify-content: end;
+}
+.error {
+  color: var(--red);
+}
+.error:empty {
+  display: none;
+}
+#toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #17223b;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 9px;
+  max-width: 95%;
+  box-shadow: 0 4px 24px #15213b25;
+  z-index: 9;
+}
+#load {
+  padding: 40px 0;
+}
+.report-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+}
+.report-grid article {
+  padding: 25px;
+}
+.report-grid p {
+  font-size: 13px;
+  margin-top: 9px;
+}
+.report-grid h3 {
+  margin-top: 22px;
+}
+.split,.statrow {
+  display: flex;
+  gap: 4px;
+  margin: 20px 0;
+}
+.split span {
+  font-size: 12px;
+  flex: 1;
+  padding: 11px 9px;
+  background: var(--wash);
+  color: #47469a;
+  border-radius: 7px;
+}
+.split span:first-child {
+  flex: 2;
+}
+.split strong,.statrow strong {
+  display: block;
+  font-size: 22px;
+}
+.statrow div {
+  flex: 1;
+}
+.statrow span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 15px 0;
+}
+.matrix div {
+  background: #e6f7f1;
+  border-radius: 8px;
+  padding: 13px;
+  color: #086847;
+  font-size: 12px;
+}
+.matrix strong {
+  display: block;
+  font-size: 24px;
+}
+.matrix div.warn {
+  background: #fff1e4;
+  color: #914906;
+}
+#cut {
+  width: 100%;
+  accent-color: var(--indigo);
+  margin: 16px 0 4px;
+}
+.coef {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.coef b {
+  font-family: var(--mono);
+}
+.coef div {
+  height: 7px;
+  background: var(--wash);
+  border-radius: 10px;
+  margin-top: 5px;
+}
+.coef em {
+  display: block;
+  background: #7774ef;
+  height: 100%;
+  border-radius: 10px;
+}
+.textlink {
+  color: var(--indigo);
+}
+@media(max-width:1080px) {
+  .wrap {
+    width: 95%;
+  }
+  .workspace {
+    gap: 13px;
+    grid-template-columns: minmax(0,1.85fr) minmax(315px,1fr);
+  }
+  .metric {
+    padding: 0 15px;
+  }
+  .bars div {
+    gap: 2px;
+    padding: 0 1px;
+  }
+  #detail {
+    padding: 18px 16px;
+  }
+  th,td {
+    padding: 0 6px;
+  }
+  .filters {
+    gap: 15px;
+  }
+  .location {
+    display: none;
+  }
+  .summary {
+    grid-template-columns: 1fr 1fr 1fr 1.9fr;
+  }
+  .volume {
+    padding: 0 15px;
+  }
+}
+@media(max-width:850px) {
+  .workspace,.report-grid {
+    grid-template-columns: 1fr;
+  }
+  .wrap {
+    width: 93%;
+  }
+  .top {
+    gap: 30px;
+  }
+  .summary {
+    grid-template-columns: repeat(3,1fr);
+    padding: 18px 0;
+  }
+  .summary .volume {
+    grid-column: 1/-1;
+    margin-top: 18px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding: 15px 18px 0;
+  }
+  .bars {
+    height: 50px;
+  }
+  .bars div {
+    gap: 4px;
+    padding: 0 4px;
+  }
+  .location {
+    display: table-cell;
+  }
+  .headline {
+    margin-top: 22px;
+  }
+  .metric strong {
+    font-size: 28px;
+  }
+  .metric-label {
+    font-size: 12px;
+  }
+  #detail {
+    scroll-margin: 14px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  .mode {
+    font-size: 11px;
+  }
+}
+@media(max-width:640px) {
+  .top {
+    height: 60px;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+  .brand img {
+    width: 29px;
+  }
+  .mode,nav i,.location {
+    display: none;
+  }
+  nav {
+    gap: 20px;
+  }
+  nav a {
+    font-size: 13px;
+  }
+  .headline {
+    align-items: start;
+    flex-direction: column;
+    gap: 17px;
+    margin-bottom: 17px;
+  }
+  .actions {
+    width: 100%;
+  }
+  .headline button {
+    flex: 1;
+    font-size: 12px;
+  }
+  .summary {
+    margin-bottom: 16px;
+  }
+  .metric {
+    padding: 0 10px;
+  }
+  .metric-label {
+    gap: 4px;
+    font-size: 11.5px;
+  }
+  .metric-label i {
+    display: none;
+  }
+  .metric small {
+    font-size: 10.5px;
+  }
+  .metric strong {
+    font-size: 25px;
+  }
+  .volume strong {
+    font-size: 12px;
+  }
+  .legend {
+    font-size: 10px;
+  }
+  .bars div {
+    gap: 2px;
+    padding: 0 1px;
+  }
+  .inbox .titlebar {
+    padding: 16px 13px 7px;
+  }
+  .search {
+    width: 43%;
+    padding: 0 7px;
+  }
+  .filters {
+    padding: 0 12px;
+    gap: 14px;
+  }
+  .filters button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .filters span {
+    font-size: 10px;
+    padding: 1px 4px;
+  }
+  h2 {
+    font-size: 16px;
+  }
+  .person {
+    gap: 7px;
+  }
+  .person button,td {
+    font-size: 12px;
+  }
+  .person small,td small {
+    font-size: 11px;
+  }
+  td,th {
+    padding: 0 4px;
+  }
+  th: first-child,td:first-child {
+    padding-left: 12px;
+  }
+  th: last-child,td:last-child {
+    padding-right: 5px;
+    width: 18px;
+  }
+  th {
+    font-size: 10px;
+  }
+  th span {
+    display: none;
+  }
+  .avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+  .report-grid article,dialog {
+    padding: 17px;
+  }
+  .pair {
+    gap: 10px;
+  }
+  .statrow strong {
+    font-size: 20px;
+  }
+  footer {
+    align-items: start;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .actions button {
+    padding: 0 10px;
+  }
+  #toast {
+    width: 90%;
+    text-align: center;
+  }
+}
+@media(max-width:375px) {
+  .person .avatar,td:last-child,th:last-child {
+    display: none;
+  }
+  .filters {
+    gap: 9px;
+  }
+  .filters button {
+    font-size: 11px;
+  }
+  .summary .metric small {
+    font-size: 10px;
+  }
+  .metric {
+    padding: 0 7px;
+  }
+  .metric-label {
+    font-size: 11px;
+  }
+  button {
+    padding: 0 10px;
+  }
+  .actions button {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+<body>
+  <header><div class="wrap top">
+    <a class="brand" href="#activity"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM0IiBoZWlnaHQ9IjM0IiByeD0iMTAiIGZpbGw9IiM1MzViZmYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Im04IDExIDkgMTYgMTAtMThNMTYgMTFsMiA0Ii8+PGNpcmNsZSBjeD0iMjYuNSIgY3k9IjI0IiByPSIyLjMiIGZpbGw9IiM5YWZhZDYiLz48L3N2Zz4K" alt="">Vigil</a>
+    <nav aria-label="Workspace"><a href="#activity" id="navA"><i data-icon="pulse"></i>Activity</a><a href="#model" id="navM"><i data-icon="chart"></i>Model report</a></nav>
+    <span class="mode" id="mode"><b></b>Local demo</span>
+  </div></header>
+  <main class="wrap">
+    <div id="load" role="status">Loading sign-ins…</div>
+    <section id="activity" hidden>
+      <div class="headline">
+        <div><h1>Sign-in activity</h1><p>10–16 Dec 2026 &nbsp;·&nbsp; UTC &nbsp;·&nbsp; Synthetic data</p></div>
+        <div class="actions"><button id="export"><i data-icon="download"></i>Export CSV</button><button class="primary" id="simulate"><i data-icon="plus"></i>Simulate sign-in</button></div>
+      </div>
+      <div id="summary" class="card summary"></div>
+      <div class="workspace">
+        <section class="card inbox">
+          <div class="titlebar"><h2>Review queue</h2><label class="search"><i data-icon="search"></i><input type="search" id="search" placeholder="Search events" aria-label="Search by name, country, device or event ID"></label></div>
+          <div class="filters" id="filters" role="group" aria-label="Event filters"></div>
+          <div class="tablewrap"><table><thead><tr><th>Account</th><th class="location">Location</th><th>Risk score</th><th>Time <span>UTC</span></th><th aria-label="Open"></th></tr></thead><tbody id="rows"></tbody></table></div>
+          <div id="pager"></div>
+        </section>
+        <aside id="detail" aria-label="Selected sign-in" class="card" tabindex="-1"></aside>
+      </div>
+    </section>
+    <section id="model" hidden>
+      <div class="headline"><div><h1>Model report</h1><p>Logistic regression &nbsp;·&nbsp; Synthetic data &nbsp;·&nbsp; Chronological split</p></div><a class="btn" href="#activity">Back to activity</a></div>
+      <div id="modelBody"></div>
+    </section>
+    <footer><span>Vigil &nbsp; / &nbsp; Synthetic sign-in lab</span><span id="storage"></span></footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="formTitle"><form id="form">
+    <div class="titlebar"><h2 id="formTitle">Simulate sign-in</h2><button type="button" class="icon" id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p>Try a new device, a different country or a change in routine. Simulations use 16 Dec 2026.</p>
+    <label>Account<select id="user" name="user"></select></label>
+    <p class="hint" id="usual"></p>
+    <div class="pair"><label>Location<select name="country" id="country"></select></label><label>Device<select name="device" id="device"></select></label></div>
+    <div class="pair"><label>Hour (UTC)<select id="hour" name="hour"></select></label><label>Failures in 15 min<input id="failures" name="failures" type="number" min="0" max="100" step="1" required value="0"></label></div>
+    <div class="actions"><button type="button" id="unusual">Try unusual activity</button><button type="submit" class="primary">Score sign-in</button></div>
+    <p class="error" role="alert" id="formError"></p>
+  </form></dialog>
+  <div hidden role="status" id="toast"></div>
+  <script>window.VIGIL_DATA={"report":{"threshold":22,"weights":[-6.193250367035117,2.612273881293429,3.3259487519021587,2.30223144304201,3.5188741287504355],"features":["New device","New country","Unusual hour","Failed attempts"],"seed":2027,"sizes":[3323,797,786],"validation":{"tp":43,"fp":10,"tn":735,"fn":9,"precision":0.8113207547169812,"recall":0.8269230769230769,"f1":0.819047619047619},"test":{"tp":46,"fp":13,"tn":719,"fn":8,"precision":0.7796610169491526,"recall":0.8518518518518519,"f1":0.8141592920353983},"baseline":{"tp":28,"fp":38,"tn":694,"fn":26,"precision":0.42424242424242425,"recall":0.5185185185185185,"f1":0.4666666666666667},"curve":[{"tp":52,"fp":213,"tn":519,"fn":2,"precision":0.19622641509433963,"recall":0.9629629629629629,"f1":0.32601880877742945},{"tp":52,"fp":205,"tn":527,"fn":2,"precision":0.20233463035019456,"recall":0.9629629629629629,"f1":0.33440514469453375},{"tp":50,"fp":100,"tn":632,"fn":4,"precision":0.3333333333333333,"recall":0.9259259259259259,"f1":0.49019607843137253},{"tp":48,"fp":87,"tn":645,"fn":6,"precision":0.35555555555555557,"recall":0.8888888888888888,"f1":0.5079365079365079},{"tp":48,"fp":70,"tn":662,"fn":6,"precision":0.4067796610169492,"recall":0.8888888888888888,"f1":0.5581395348837209},{"tp":47,"fp":43,"tn":689,"fn":7,"precision":0.5222222222222223,"recall":0.8703703703703703,"f1":0.6527777777777778},{"tp":47,"fp":35,"tn":697,"fn":7,"precision":0.573170731707317,"recall":0.8703703703703703,"f1":0.6911764705882353},{"tp":47,"fp":35,"tn":697,"fn":7,"precision":0.573170731707317,"recall":0.8703703703703703,"f1":0.6911764705882353},{"tp":47,"fp":30,"tn":702,"fn":7,"precision":0.6103896103896104,"recall":0.8703703703703703,"f1":0.7175572519083969},{"tp":47,"fp":27,"tn":705,"fn":7,"precision":0.6351351351351351,"recall":0.8703703703703703,"f1":0.734375},{"tp":47,"fp":27,"tn":705,"fn":7,"precision":0.6351351351351351,"recall":0.8703703703703703,"f1":0.734375},{"tp":47,"fp":27,"tn":705,"fn":7,"precision":0.6351351351351351,"recall":0.8703703703703703,"f1":0.734375},{"tp":47,"fp":27,"tn":705,"fn":7,"precision":0.6351351351351351,"recall":0.8703703703703703,"f1":0.734375},{"tp":47,"fp":23,"tn":709,"fn":7,"precision":0.6714285714285714,"recall":0.8703703703703703,"f1":0.7580645161290323},{"tp":47,"fp":23,"tn":709,"fn":7,"precision":0.6714285714285714,"recall":0.8703703703703703,"f1":0.7580645161290323},{"tp":47,"fp":16,"tn":716,"fn":7,"precision":0.746031746031746,"recall":0.8703703703703703,"f1":0.8034188034188035},{"tp":47,"fp":16,"tn":716,"fn":7,"precision":0.746031746031746,"recall":0.8703703703703703,"f1":0.8034188034188035},{"tp":47,"fp":16,"tn":716,"fn":7,"precision":0.746031746031746,"recall":0.8703703703703703,"f1":0.8034188034188035},{"tp":47,"fp":16,"tn":716,"fn":7,"precision":0.746031746031746,"recall":0.8703703703703703,"f1":0.8034188034188035},{"tp":47,"fp":16,"tn":716,"fn":7,"precision":0.746031746031746,"recall":0.8703703703703703,"f1":0.8034188034188035},{"tp":47,"fp":16,"tn":716,"fn":7,"precision":0.746031746031746,"recall":0.8703703703703703,"f1":0.8034188034188035},{"tp":46,"fp":13,"tn":719,"fn":8,"precision":0.7796610169491526,"recall":0.8518518518518519,"f1":0.8141592920353983},{"tp":46,"fp":12,"tn":720,"fn":8,"precision":0.7931034482758621,"recall":0.8518518518518519,"f1":0.8214285714285714},{"tp":46,"fp":12,"tn":720,"fn":8,"precision":0.7931034482758621,"recall":0.8518518518518519,"f1":0.8214285714285714},{"tp":46,"fp":11,"tn":721,"fn":8,"precision":0.8070175438596491,"recall":0.8518518518518519,"f1":0.8288288288288288},{"tp":46,"fp":11,"tn":721,"fn":8,"precision":0.8070175438596491,"recall":0.8518518518518519,"f1":0.8288288288288288},{"tp":46,"fp":11,"tn":721,"fn":8,"precision":0.8070175438596491,"recall":0.8518518518518519,"f1":0.8288288288288288},{"tp":46,"fp":11,"tn":721,"fn":8,"precision":0.8070175438596491,"recall":0.8518518518518519,"f1":0.8288288288288288},{"tp":46,"fp":11,"tn":721,"fn":8,"precision":0.8070175438596491,"recall":0.8518518518518519,"f1":0.8288288288288288},{"tp":46,"fp":11,"tn":721,"fn":8,"precision":0.8070175438596491,"recall":0.8518518518518519,"f1":0.8288288288288288},{"tp":46,"fp":11,"tn":721,"fn":8,"precision":0.8070175438596491,"recall":0.8518518518518519,"f1":0.8288288288288288},{"tp":46,"fp":11,"tn":721,"fn":8,"precision":0.8070175438596491,"recall":0.8518518518518519,"f1":0.8288288288288288},{"tp":46,"fp":11,"tn":721,"fn":8,"precision":0.8070175438596491,"recall":0.8518518518518519,"f1":0.8288288288288288},{"tp":46,"fp":10,"tn":722,"fn":8,"precision":0.8214285714285714,"recall":0.8518518518518519,"f1":0.8363636363636363},{"tp":44,"fp":9,"tn":723,"fn":10,"precision":0.8301886792452831,"recall":0.8148148148148148,"f1":0.822429906542056},{"tp":44,"fp":9,"tn":723,"fn":10,"precision":0.8301886792452831,"recall":0.8148148148148148,"f1":0.822429906542056},{"tp":41,"fp":9,"tn":723,"fn":13,"precision":0.82,"recall":0.7592592592592593,"f1":0.7884615384615384},{"tp":41,"fp":9,"tn":723,"fn":13,"precision":0.82,"recall":0.7592592592592593,"f1":0.7884615384615384},{"tp":41,"fp":9,"tn":723,"fn":13,"precision":0.82,"recall":0.7592592592592593,"f1":0.7884615384615384},{"tp":41,"fp":9,"tn":723,"fn":13,"precision":0.82,"recall":0.7592592592592593,"f1":0.7884615384615384},{"tp":41,"fp":8,"tn":724,"fn":13,"precision":0.8367346938775511,"recall":0.7592592592592593,"f1":0.7961165048543689},{"tp":41,"fp":8,"tn":724,"fn":13,"precision":0.8367346938775511,"recall":0.7592592592592593,"f1":0.7961165048543689},{"tp":41,"fp":8,"tn":724,"fn":13,"precision":0.8367346938775511,"recall":0.7592592592592593,"f1":0.7961165048543689},{"tp":39,"fp":7,"tn":725,"fn":15,"precision":0.8478260869565217,"recall":0.7222222222222222,"f1":0.78},{"tp":39,"fp":7,"tn":725,"fn":15,"precision":0.8478260869565217,"recall":0.7222222222222222,"f1":0.78},{"tp":39,"fp":7,"tn":725,"fn":15,"precision":0.8478260869565217,"recall":0.7222222222222222,"f1":0.78},{"tp":39,"fp":7,"tn":725,"fn":15,"precision":0.8478260869565217,"recall":0.7222222222222222,"f1":0.78},{"tp":38,"fp":7,"tn":725,"fn":16,"precision":0.8444444444444444,"recall":0.7037037037037037,"f1":0.7676767676767676},{"tp":34,"fp":6,"tn":726,"fn":20,"precision":0.85,"recall":0.6296296296296297,"f1":0.723404255319149},{"tp":34,"fp":6,"tn":726,"fn":20,"precision":0.85,"recall":0.6296296296296297,"f1":0.723404255319149},{"tp":33,"fp":5,"tn":727,"fn":21,"precision":0.868421052631579,"recall":0.6111111111111112,"f1":0.717391304347826},{"tp":33,"fp":4,"tn":728,"fn":21,"precision":0.8918918918918919,"recall":0.6111111111111112,"f1":0.7252747252747253},{"tp":33,"fp":4,"tn":728,"fn":21,"precision":0.8918918918918919,"recall":0.6111111111111112,"f1":0.7252747252747253},{"tp":33,"fp":4,"tn":728,"fn":21,"precision":0.8918918918918919,"recall":0.6111111111111112,"f1":0.7252747252747253},{"tp":33,"fp":4,"tn":728,"fn":21,"precision":0.8918918918918919,"recall":0.6111111111111112,"f1":0.7252747252747253},{"tp":33,"fp":4,"tn":728,"fn":21,"precision":0.8918918918918919,"recall":0.6111111111111112,"f1":0.7252747252747253},{"tp":33,"fp":4,"tn":728,"fn":21,"precision":0.8918918918918919,"recall":0.6111111111111112,"f1":0.7252747252747253},{"tp":33,"fp":4,"tn":728,"fn":21,"precision":0.8918918918918919,"recall":0.6111111111111112,"f1":0.7252747252747253},{"tp":31,"fp":3,"tn":729,"fn":23,"precision":0.9117647058823529,"recall":0.5740740740740741,"f1":0.7045454545454546},{"tp":31,"fp":3,"tn":729,"fn":23,"precision":0.9117647058823529,"recall":0.5740740740740741,"f1":0.7045454545454546},{"tp":31,"fp":3,"tn":729,"fn":23,"precision":0.9117647058823529,"recall":0.5740740740740741,"f1":0.7045454545454546},{"tp":30,"fp":3,"tn":729,"fn":24,"precision":0.9090909090909091,"recall":0.5555555555555556,"f1":0.6896551724137931},{"tp":30,"fp":3,"tn":729,"fn":24,"precision":0.9090909090909091,"recall":0.5555555555555556,"f1":0.6896551724137931},{"tp":30,"fp":3,"tn":729,"fn":24,"precision":0.9090909090909091,"recall":0.5555555555555556,"f1":0.6896551724137931},{"tp":28,"fp":3,"tn":729,"fn":26,"precision":0.9032258064516129,"recall":0.5185185185185185,"f1":0.6588235294117647},{"tp":28,"fp":3,"tn":729,"fn":26,"precision":0.9032258064516129,"recall":0.5185185185185185,"f1":0.6588235294117647},{"tp":28,"fp":3,"tn":729,"fn":26,"precision":0.9032258064516129,"recall":0.5185185185185185,"f1":0.6588235294117647},{"tp":28,"fp":3,"tn":729,"fn":26,"precision":0.9032258064516129,"recall":0.5185185185185185,"f1":0.6588235294117647},{"tp":28,"fp":3,"tn":729,"fn":26,"precision":0.9032258064516129,"recall":0.5185185185185185,"f1":0.6588235294117647},{"tp":28,"fp":3,"tn":729,"fn":26,"precision":0.9032258064516129,"recall":0.5185185185185185,"f1":0.6588235294117647},{"tp":28,"fp":3,"tn":729,"fn":26,"precision":0.9032258064516129,"recall":0.5185185185185185,"f1":0.6588235294117647},{"tp":26,"fp":3,"tn":729,"fn":28,"precision":0.896551724137931,"recall":0.48148148148148145,"f1":0.6265060240963856},{"tp":26,"fp":3,"tn":729,"fn":28,"precision":0.896551724137931,"recall":0.48148148148148145,"f1":0.6265060240963856},{"tp":26,"fp":3,"tn":729,"fn":28,"precision":0.896551724137931,"recall":0.48148148148148145,"f1":0.6265060240963856},{"tp":26,"fp":2,"tn":730,"fn":28,"precision":0.9285714285714286,"recall":0.48148148148148145,"f1":0.6341463414634146},{"tp":26,"fp":2,"tn":730,"fn":28,"precision":0.9285714285714286,"recall":0.48148148148148145,"f1":0.6341463414634146},{"tp":26,"fp":2,"tn":730,"fn":28,"precision":0.9285714285714286,"recall":0.48148148148148145,"f1":0.6341463414634146},{"tp":26,"fp":2,"tn":730,"fn":28,"precision":0.9285714285714286,"recall":0.48148148148148145,"f1":0.6341463414634146},{"tp":26,"fp":2,"tn":730,"fn":28,"precision":0.9285714285714286,"recall":0.48148148148148145,"f1":0.6341463414634146},{"tp":26,"fp":2,"tn":730,"fn":28,"precision":0.9285714285714286,"recall":0.48148148148148145,"f1":0.6341463414634146},{"tp":26,"fp":2,"tn":730,"fn":28,"precision":0.9285714285714286,"recall":0.48148148148148145,"f1":0.6341463414634146},{"tp":26,"fp":2,"tn":730,"fn":28,"precision":0.9285714285714286,"recall":0.48148148148148145,"f1":0.6341463414634146},{"tp":26,"fp":2,"tn":730,"fn":28,"precision":0.9285714285714286,"recall":0.48148148148148145,"f1":0.6341463414634146},{"tp":26,"fp":2,"tn":730,"fn":28,"precision":0.9285714285714286,"recall":0.48148148148148145,"f1":0.6341463414634146},{"tp":26,"fp":2,"tn":730,"fn":28,"precision":0.9285714285714286,"recall":0.48148148148148145,"f1":0.6341463414634146},{"tp":24,"fp":2,"tn":730,"fn":30,"precision":0.9230769230769231,"recall":0.4444444444444444,"f1":0.6},{"tp":24,"fp":2,"tn":730,"fn":30,"precision":0.9230769230769231,"recall":0.4444444444444444,"f1":0.6},{"tp":24,"fp":2,"tn":730,"fn":30,"precision":0.9230769230769231,"recall":0.4444444444444444,"f1":0.6},{"tp":21,"fp":2,"tn":730,"fn":33,"precision":0.9130434782608695,"recall":0.3888888888888889,"f1":0.5454545454545454},{"tp":20,"fp":1,"tn":731,"fn":34,"precision":0.9523809523809523,"recall":0.37037037037037035,"f1":0.5333333333333333},{"tp":15,"fp":0,"tn":732,"fn":39,"precision":1.0,"recall":0.2777777777777778,"f1":0.43478260869565216},{"tp":15,"fp":0,"tn":732,"fn":39,"precision":1.0,"recall":0.2777777777777778,"f1":0.43478260869565216},{"tp":15,"fp":0,"tn":732,"fn":39,"precision":1.0,"recall":0.2777777777777778,"f1":0.43478260869565216},{"tp":13,"fp":0,"tn":732,"fn":41,"precision":1.0,"recall":0.24074074074074073,"f1":0.3880597014925373},{"tp":13,"fp":0,"tn":732,"fn":41,"precision":1.0,"recall":0.24074074074074073,"f1":0.3880597014925373},{"tp":13,"fp":0,"tn":732,"fn":41,"precision":1.0,"recall":0.24074074074074073,"f1":0.3880597014925373},{"tp":10,"fp":0,"tn":732,"fn":44,"precision":1.0,"recall":0.18518518518518517,"f1":0.3125},{"tp":8,"fp":0,"tn":732,"fn":46,"precision":1.0,"recall":0.14814814814814814,"f1":0.25806451612903225},{"tp":7,"fp":0,"tn":732,"fn":47,"precision":1.0,"recall":0.12962962962962962,"f1":0.22950819672131148}]},"events":[{"id":786,"user":"u04","at":"2026-12-16T23:28:49+00:00","country":"Germany","device":"macOS","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":785,"user":"u37","at":"2026-12-16T22:53:22+00:00","country":"Singapore","device":"Windows","failures":2,"score":15.52,"source":"test","status":"open","version":0,"flagged":false},{"id":784,"user":"u01","at":"2026-12-16T22:44:15+00:00","country":"Australia","device":"Android","failures":6,"score":99.62,"source":"test","status":"open","version":0,"flagged":true},{"id":783,"user":"u18","at":"2026-12-16T22:43:30+00:00","country":"Canada","device":"Linux","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":782,"user":"u35","at":"2026-12-16T22:42:36+00:00","country":"Brazil","device":"Linux","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":781,"user":"u26","at":"2026-12-16T22:33:25+00:00","country":"Singapore","device":"Windows","failures":1,"score":3.54,"source":"test","status":"open","version":0,"flagged":false},{"id":780,"user":"u12","at":"2026-12-16T22:24:30+00:00","country":"Spain","device":"iOS","failures":6,"score":90.38,"source":"test","status":"open","version":0,"flagged":true},{"id":779,"user":"u02","at":"2026-12-16T22:21:45+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":778,"user":"u27","at":"2026-12-16T22:21:32+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":777,"user":"u35","at":"2026-12-16T22:10:37+00:00","country":"Brazil","device":"Linux","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":776,"user":"u29","at":"2026-12-16T22:07:05+00:00","country":"United States","device":"iOS","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":775,"user":"u13","at":"2026-12-16T21:53:08+00:00","country":"India","device":"Windows","failures":4,"score":22.53,"source":"test","status":"open","version":0,"flagged":true},{"id":774,"user":"u27","at":"2026-12-16T21:50:39+00:00","country":"United Kingdom","device":"Linux","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":773,"user":"u28","at":"2026-12-16T21:47:44+00:00","country":"United Kingdom","device":"Windows","failures":2,"score":15.52,"source":"test","status":"open","version":0,"flagged":false},{"id":772,"user":"u44","at":"2026-12-16T21:39:01+00:00","country":"Japan","device":"Android","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":771,"user":"u23","at":"2026-12-16T21:36:25+00:00","country":"Brazil","device":"Linux","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":770,"user":"u04","at":"2026-12-16T21:34:44+00:00","country":"Germany","device":"macOS","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":769,"user":"u03","at":"2026-12-16T21:20:18+00:00","country":"Germany","device":"Android","failures":0,"score":36.24,"source":"test","status":"open","version":0,"flagged":true},{"id":768,"user":"u25","at":"2026-12-16T21:13:32+00:00","country":"India","device":"macOS","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":767,"user":"u13","at":"2026-12-16T21:11:17+00:00","country":"India","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":766,"user":"u02","at":"2026-12-16T21:11:13+00:00","country":"Singapore","device":"Linux","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":765,"user":"u42","at":"2026-12-16T21:09:20+00:00","country":"Canada","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":764,"user":"u36","at":"2026-12-16T21:05:35+00:00","country":"Spain","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":763,"user":"u08","at":"2026-12-16T21:05:33+00:00","country":"Japan","device":"Linux","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":762,"user":"u36","at":"2026-12-16T20:48:31+00:00","country":"Spain","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":761,"user":"u46","at":"2026-12-16T20:38:26+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":760,"user":"u36","at":"2026-12-16T20:22:47+00:00","country":"Spain","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":759,"user":"u25","at":"2026-12-16T19:52:30+00:00","country":"India","device":"iOS","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":758,"user":"u29","at":"2026-12-16T19:43:22+00:00","country":"United States","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":757,"user":"u10","at":"2026-12-16T19:15:38+00:00","country":"Netherlands","device":"Windows","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":756,"user":"u45","at":"2026-12-16T19:10:32+00:00","country":"India","device":"Android","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":755,"user":"u41","at":"2026-12-16T19:06:37+00:00","country":"United States","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":754,"user":"u27","at":"2026-12-16T18:57:59+00:00","country":"United Kingdom","device":"Android","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":753,"user":"u46","at":"2026-12-16T18:11:09+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":752,"user":"u43","at":"2026-12-16T18:07:11+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":751,"user":"u43","at":"2026-12-16T17:51:45+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":750,"user":"u35","at":"2026-12-16T17:50:29+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":749,"user":"u25","at":"2026-12-16T17:45:22+00:00","country":"India","device":"Android","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":748,"user":"u25","at":"2026-12-16T17:36:37+00:00","country":"India","device":"iOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":747,"user":"u29","at":"2026-12-16T17:12:59+00:00","country":"United States","device":"Linux","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":746,"user":"u04","at":"2026-12-16T17:12:34+00:00","country":"Germany","device":"iOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":745,"user":"u48","at":"2026-12-16T16:49:18+00:00","country":"Spain","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":744,"user":"u38","at":"2026-12-16T16:35:01+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":743,"user":"u10","at":"2026-12-16T16:17:12+00:00","country":"France","device":"iOS","failures":6,"score":99.62,"source":"test","status":"open","version":0,"flagged":true},{"id":742,"user":"u35","at":"2026-12-16T16:15:13+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":741,"user":"u17","at":"2026-12-16T16:12:44+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":740,"user":"u14","at":"2026-12-16T16:11:49+00:00","country":"Singapore","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":739,"user":"u18","at":"2026-12-16T16:11:35+00:00","country":"Canada","device":"Android","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":738,"user":"u26","at":"2026-12-16T16:10:27+00:00","country":"Singapore","device":"Android","failures":6,"score":90.38,"source":"test","status":"open","version":0,"flagged":true},{"id":737,"user":"u38","at":"2026-12-16T16:02:44+00:00","country":"Singapore","device":"iOS","failures":3,"score":13.92,"source":"test","status":"open","version":0,"flagged":false},{"id":736,"user":"u19","at":"2026-12-16T15:56:34+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":735,"user":"u01","at":"2026-12-16T15:54:29+00:00","country":"India","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":734,"user":"u24","at":"2026-12-16T15:41:23+00:00","country":"Spain","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":733,"user":"u46","at":"2026-12-16T15:35:10+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":732,"user":"u30","at":"2026-12-16T15:33:17+00:00","country":"Canada","device":"Linux","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":731,"user":"u29","at":"2026-12-16T14:58:17+00:00","country":"United States","device":"iOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":730,"user":"u34","at":"2026-12-16T14:47:30+00:00","country":"Netherlands","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":729,"user":"u47","at":"2026-12-16T14:42:36+00:00","country":"India","device":"Linux","failures":3,"score":97.83,"source":"test","status":"open","version":0,"flagged":true},{"id":728,"user":"u07","at":"2026-12-16T14:33:26+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":727,"user":"u16","at":"2026-12-16T14:21:43+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":726,"user":"u27","at":"2026-12-16T14:20:50+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":725,"user":"u45","at":"2026-12-16T14:16:52+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":724,"user":"u48","at":"2026-12-16T13:52:36+00:00","country":"Spain","device":"Windows","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":723,"user":"u22","at":"2026-12-16T13:46:12+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":722,"user":"u34","at":"2026-12-16T13:29:55+00:00","country":"Germany","device":"Android","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":721,"user":"u03","at":"2026-12-16T13:23:18+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":720,"user":"u21","at":"2026-12-16T13:05:08+00:00","country":"France","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":719,"user":"u15","at":"2026-12-16T13:02:51+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":718,"user":"u15","at":"2026-12-16T12:59:14+00:00","country":"India","device":"iOS","failures":5,"score":93.57,"source":"test","status":"open","version":0,"flagged":true},{"id":717,"user":"u31","at":"2026-12-16T12:57:51+00:00","country":"Australia","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":716,"user":"u29","at":"2026-12-16T12:54:33+00:00","country":"United States","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":715,"user":"u17","at":"2026-12-16T12:35:36+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":714,"user":"u40","at":"2026-12-16T12:01:41+00:00","country":"India","device":"Windows","failures":2,"score":96.16,"source":"test","status":"open","version":0,"flagged":true},{"id":713,"user":"u22","at":"2026-12-16T11:41:10+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":712,"user":"u16","at":"2026-12-16T11:30:23+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":711,"user":"u24","at":"2026-12-16T11:07:42+00:00","country":"France","device":"Android","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":710,"user":"u16","at":"2026-12-16T11:02:09+00:00","country":"Germany","device":"iOS","failures":3,"score":1.17,"source":"test","status":"open","version":0,"flagged":false},{"id":709,"user":"u14","at":"2026-12-16T11:00:39+00:00","country":"Singapore","device":"macOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":708,"user":"u46","at":"2026-12-16T10:54:57+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":707,"user":"u32","at":"2026-12-16T10:54:10+00:00","country":"Japan","device":"Android","failures":8,"score":48.45,"source":"test","status":"open","version":0,"flagged":true},{"id":706,"user":"u04","at":"2026-12-16T10:37:26+00:00","country":"Brazil","device":"Windows","failures":1,"score":58.21,"source":"test","status":"open","version":0,"flagged":true},{"id":705,"user":"u32","at":"2026-12-16T10:24:19+00:00","country":"United States","device":"Windows","failures":2,"score":71.46,"source":"test","status":"open","version":0,"flagged":true},{"id":704,"user":"u32","at":"2026-12-16T10:07:00+00:00","country":"Japan","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":703,"user":"u39","at":"2026-12-16T09:42:28+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":702,"user":"u10","at":"2026-12-16T09:10:29+00:00","country":"Netherlands","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":701,"user":"u16","at":"2026-12-16T09:01:23+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":700,"user":"u09","at":"2026-12-16T09:00:04+00:00","country":"France","device":"Android","failures":5,"score":3.69,"source":"test","status":"open","version":0,"flagged":false},{"id":699,"user":"u04","at":"2026-12-16T08:57:18+00:00","country":"Brazil","device":"macOS","failures":2,"score":15.52,"source":"test","status":"open","version":0,"flagged":false},{"id":698,"user":"u09","at":"2026-12-16T08:38:08+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":697,"user":"u39","at":"2026-12-16T08:35:03+00:00","country":"Germany","device":"Windows","failures":0,"score":43.66,"source":"test","status":"open","version":0,"flagged":true},{"id":696,"user":"u23","at":"2026-12-16T08:32:15+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":695,"user":"u26","at":"2026-12-16T08:31:48+00:00","country":"Singapore","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":694,"user":"u05","at":"2026-12-16T08:29:31+00:00","country":"United States","device":"iOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":693,"user":"u01","at":"2026-12-16T08:27:14+00:00","country":"India","device":"Windows","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":692,"user":"u04","at":"2026-12-16T08:19:21+00:00","country":"Germany","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":691,"user":"u07","at":"2026-12-16T08:15:28+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":690,"user":"u05","at":"2026-12-16T08:13:59+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":689,"user":"u24","at":"2026-12-16T08:12:50+00:00","country":"Spain","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":688,"user":"u20","at":"2026-12-16T07:25:30+00:00","country":"Australia","device":"Windows","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":687,"user":"u12","at":"2026-12-16T07:09:22+00:00","country":"Spain","device":"Linux","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":686,"user":"u32","at":"2026-12-16T06:58:35+00:00","country":"Japan","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":685,"user":"u21","at":"2026-12-16T06:26:19+00:00","country":"France","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":684,"user":"u20","at":"2026-12-16T06:18:54+00:00","country":"Japan","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":683,"user":"u09","at":"2026-12-16T06:11:23+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":682,"user":"u47","at":"2026-12-16T05:55:13+00:00","country":"Brazil","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":681,"user":"u38","at":"2026-12-16T05:49:44+00:00","country":"Singapore","device":"Windows","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":680,"user":"u02","at":"2026-12-16T05:38:39+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":679,"user":"u02","at":"2026-12-16T05:13:26+00:00","country":"Spain","device":"Windows","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":678,"user":"u10","at":"2026-12-16T05:12:19+00:00","country":"Netherlands","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":677,"user":"u40","at":"2026-12-16T05:09:20+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":676,"user":"u20","at":"2026-12-16T04:49:51+00:00","country":"Netherlands","device":"Windows","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":675,"user":"u23","at":"2026-12-16T04:27:50+00:00","country":"Brazil","device":"Linux","failures":4,"score":2.09,"source":"test","status":"open","version":0,"flagged":false},{"id":674,"user":"u23","at":"2026-12-16T04:11:30+00:00","country":"Brazil","device":"Linux","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":673,"user":"u41","at":"2026-12-16T03:40:20+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":672,"user":"u26","at":"2026-12-16T03:31:49+00:00","country":"Canada","device":"Windows","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":671,"user":"u06","at":"2026-12-16T02:09:01+00:00","country":"Canada","device":"Linux","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":670,"user":"u13","at":"2026-12-16T01:40:37+00:00","country":"India","device":"Linux","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":669,"user":"u35","at":"2026-12-16T01:39:08+00:00","country":"Brazil","device":"iOS","failures":8,"score":48.45,"source":"test","status":"open","version":0,"flagged":true},{"id":668,"user":"u33","at":"2026-12-16T01:25:59+00:00","country":"France","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":667,"user":"u23","at":"2026-12-16T01:25:23+00:00","country":"Brazil","device":"Linux","failures":6,"score":6.45,"source":"test","status":"open","version":0,"flagged":false},{"id":666,"user":"u38","at":"2026-12-16T00:40:11+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":665,"user":"u38","at":"2026-12-16T00:02:16+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":664,"user":"u41","at":"2026-12-15T23:31:03+00:00","country":"United States","device":"macOS","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":663,"user":"u42","at":"2026-12-15T23:16:52+00:00","country":"France","device":"Windows","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":662,"user":"u27","at":"2026-12-15T22:57:34+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":661,"user":"u45","at":"2026-12-15T22:52:01+00:00","country":"France","device":"Android","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":660,"user":"u08","at":"2026-12-15T22:50:22+00:00","country":"Japan","device":"Linux","failures":6,"score":6.45,"source":"test","status":"open","version":0,"flagged":false},{"id":659,"user":"u38","at":"2026-12-15T21:44:25+00:00","country":"Germany","device":"Android","failures":2,"score":71.46,"source":"test","status":"open","version":0,"flagged":true},{"id":658,"user":"u42","at":"2026-12-15T21:35:27+00:00","country":"Canada","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":657,"user":"u44","at":"2026-12-15T21:22:06+00:00","country":"Japan","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":656,"user":"u13","at":"2026-12-15T20:50:55+00:00","country":"India","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":655,"user":"u38","at":"2026-12-15T20:46:24+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":654,"user":"u45","at":"2026-12-15T20:42:42+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":653,"user":"u19","at":"2026-12-15T20:02:10+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":652,"user":"u34","at":"2026-12-15T20:00:06+00:00","country":"Netherlands","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":651,"user":"u45","at":"2026-12-15T19:48:49+00:00","country":"France","device":"Android","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":650,"user":"u23","at":"2026-12-15T19:42:45+00:00","country":"Brazil","device":"Linux","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":649,"user":"u35","at":"2026-12-15T19:18:09+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":648,"user":"u02","at":"2026-12-15T19:09:01+00:00","country":"India","device":"Windows","failures":1,"score":9.27,"source":"test","status":"open","version":0,"flagged":false},{"id":647,"user":"u30","at":"2026-12-15T18:33:29+00:00","country":"Canada","device":"Android","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":646,"user":"u23","at":"2026-12-15T18:29:31+00:00","country":"Brazil","device":"Linux","failures":2,"score":6.19,"source":"test","status":"open","version":0,"flagged":false},{"id":645,"user":"u36","at":"2026-12-15T18:04:55+00:00","country":"Spain","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":644,"user":"u04","at":"2026-12-15T17:39:40+00:00","country":"Germany","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":643,"user":"u48","at":"2026-12-15T17:18:33+00:00","country":"Spain","device":"iOS","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":642,"user":"u30","at":"2026-12-15T17:16:12+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":641,"user":"u30","at":"2026-12-15T17:08:47+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":640,"user":"u30","at":"2026-12-15T17:04:10+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":639,"user":"u43","at":"2026-12-15T17:04:08+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":638,"user":"u45","at":"2026-12-15T17:03:28+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":637,"user":"u25","at":"2026-12-15T16:47:52+00:00","country":"India","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":636,"user":"u46","at":"2026-12-15T16:45:30+00:00","country":"Netherlands","device":"macOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":635,"user":"u45","at":"2026-12-15T16:44:12+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":634,"user":"u44","at":"2026-12-15T16:31:40+00:00","country":"Japan","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":633,"user":"u45","at":"2026-12-15T16:23:25+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":632,"user":"u31","at":"2026-12-15T16:03:52+00:00","country":"Australia","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":631,"user":"u27","at":"2026-12-15T16:01:21+00:00","country":"United Kingdom","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":630,"user":"u36","at":"2026-12-15T15:54:35+00:00","country":"Spain","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":629,"user":"u04","at":"2026-12-15T15:32:14+00:00","country":"Germany","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":628,"user":"u25","at":"2026-12-15T15:29:01+00:00","country":"India","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":627,"user":"u24","at":"2026-12-15T15:07:13+00:00","country":"Spain","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":626,"user":"u44","at":"2026-12-15T15:01:17+00:00","country":"Japan","device":"macOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":625,"user":"u24","at":"2026-12-15T14:45:14+00:00","country":"Spain","device":"Android","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":624,"user":"u11","at":"2026-12-15T14:42:06+00:00","country":"Brazil","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":623,"user":"u45","at":"2026-12-15T14:41:17+00:00","country":"France","device":"Windows","failures":3,"score":13.92,"source":"test","status":"open","version":0,"flagged":false},{"id":622,"user":"u30","at":"2026-12-15T14:33:22+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":621,"user":"u07","at":"2026-12-15T14:32:42+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":620,"user":"u47","at":"2026-12-15T14:06:03+00:00","country":"Brazil","device":"iOS","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":619,"user":"u17","at":"2026-12-15T14:04:50+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":618,"user":"u48","at":"2026-12-15T14:00:44+00:00","country":"Spain","device":"iOS","failures":4,"score":2.09,"source":"test","status":"open","version":0,"flagged":false},{"id":617,"user":"u11","at":"2026-12-15T13:58:42+00:00","country":"Brazil","device":"iOS","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":616,"user":"u23","at":"2026-12-15T13:45:56+00:00","country":"Brazil","device":"Linux","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":615,"user":"u44","at":"2026-12-15T13:38:34+00:00","country":"Japan","device":"Android","failures":4,"score":2.09,"source":"test","status":"open","version":0,"flagged":false},{"id":614,"user":"u39","at":"2026-12-15T13:28:44+00:00","country":"United Kingdom","device":"iOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":613,"user":"u37","at":"2026-12-15T13:28:42+00:00","country":"India","device":"Windows","failures":6,"score":6.45,"source":"test","status":"open","version":0,"flagged":false},{"id":612,"user":"u07","at":"2026-12-15T13:14:56+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":611,"user":"u22","at":"2026-12-15T13:06:49+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":610,"user":"u21","at":"2026-12-15T12:59:48+00:00","country":"France","device":"macOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":609,"user":"u01","at":"2026-12-15T12:51:59+00:00","country":"India","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":608,"user":"u04","at":"2026-12-15T12:49:26+00:00","country":"Germany","device":"macOS","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":607,"user":"u11","at":"2026-12-15T12:43:15+00:00","country":"Brazil","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":606,"user":"u16","at":"2026-12-15T12:41:07+00:00","country":"Germany","device":"Linux","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":605,"user":"u41","at":"2026-12-15T12:38:20+00:00","country":"Germany","device":"Android","failures":0,"score":88.57,"source":"test","status":"open","version":0,"flagged":true},{"id":604,"user":"u05","at":"2026-12-15T12:33:17+00:00","country":"United States","device":"iOS","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":603,"user":"u30","at":"2026-12-15T12:30:20+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":602,"user":"u04","at":"2026-12-15T12:26:54+00:00","country":"Germany","device":"macOS","failures":3,"score":1.17,"source":"test","status":"open","version":0,"flagged":false},{"id":601,"user":"u45","at":"2026-12-15T12:26:43+00:00","country":"France","device":"macOS","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":600,"user":"u31","at":"2026-12-15T12:15:19+00:00","country":"Australia","device":"macOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":599,"user":"u23","at":"2026-12-15T12:10:30+00:00","country":"Brazil","device":"Linux","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":598,"user":"u03","at":"2026-12-15T12:00:44+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":597,"user":"u11","at":"2026-12-15T11:51:51+00:00","country":"Brazil","device":"iOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":596,"user":"u11","at":"2026-12-15T11:48:21+00:00","country":"Brazil","device":"macOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":595,"user":"u17","at":"2026-12-15T11:48:18+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":594,"user":"u12","at":"2026-12-15T11:42:24+00:00","country":"Spain","device":"Linux","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":593,"user":"u46","at":"2026-12-15T11:41:57+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":592,"user":"u14","at":"2026-12-15T11:35:37+00:00","country":"United States","device":"Android","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":591,"user":"u32","at":"2026-12-15T11:32:44+00:00","country":"Japan","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":590,"user":"u17","at":"2026-12-15T11:26:03+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":589,"user":"u31","at":"2026-12-15T11:15:28+00:00","country":"Australia","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":588,"user":"u31","at":"2026-12-15T11:15:24+00:00","country":"Australia","device":"Linux","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":587,"user":"u35","at":"2026-12-15T10:56:19+00:00","country":"Brazil","device":"Linux","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":586,"user":"u47","at":"2026-12-15T10:45:19+00:00","country":"Brazil","device":"iOS","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":585,"user":"u03","at":"2026-12-15T10:24:45+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":584,"user":"u39","at":"2026-12-15T10:11:10+00:00","country":"United Kingdom","device":"macOS","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":583,"user":"u01","at":"2026-12-15T09:52:33+00:00","country":"India","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":582,"user":"u17","at":"2026-12-15T09:32:36+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":581,"user":"u05","at":"2026-12-15T09:11:57+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":580,"user":"u03","at":"2026-12-15T09:05:17+00:00","country":"United Kingdom","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":579,"user":"u04","at":"2026-12-15T09:00:29+00:00","country":"Germany","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":578,"user":"u24","at":"2026-12-15T08:09:05+00:00","country":"Spain","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":577,"user":"u08","at":"2026-12-15T07:55:09+00:00","country":"Japan","device":"Android","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":576,"user":"u22","at":"2026-12-15T07:22:57+00:00","country":"Netherlands","device":"Windows","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":575,"user":"u35","at":"2026-12-15T07:14:26+00:00","country":"Brazil","device":"Linux","failures":2,"score":6.19,"source":"test","status":"open","version":0,"flagged":false},{"id":574,"user":"u44","at":"2026-12-15T07:10:56+00:00","country":"Japan","device":"Android","failures":1,"score":3.54,"source":"test","status":"open","version":0,"flagged":false},{"id":573,"user":"u28","at":"2026-12-15T06:46:04+00:00","country":"Germany","device":"Windows","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":572,"user":"u10","at":"2026-12-15T06:45:19+00:00","country":"Netherlands","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":571,"user":"u38","at":"2026-12-15T06:26:56+00:00","country":"Brazil","device":"Windows","failures":1,"score":50.54,"source":"test","status":"open","version":0,"flagged":true},{"id":570,"user":"u22","at":"2026-12-15T06:26:38+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":569,"user":"u12","at":"2026-12-15T06:19:34+00:00","country":"Spain","device":"iOS","failures":5,"score":34.33,"source":"test","status":"open","version":0,"flagged":true},{"id":568,"user":"u33","at":"2026-12-15T05:40:14+00:00","country":"France","device":"macOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":567,"user":"u09","at":"2026-12-15T05:24:10+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":566,"user":"u23","at":"2026-12-15T05:22:43+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":565,"user":"u06","at":"2026-12-15T05:19:10+00:00","country":"Canada","device":"Android","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":564,"user":"u24","at":"2026-12-15T05:18:11+00:00","country":"France","device":"iOS","failures":5,"score":99.32,"source":"test","status":"open","version":0,"flagged":true},{"id":563,"user":"u22","at":"2026-12-15T04:52:34+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":562,"user":"u47","at":"2026-12-15T04:51:36+00:00","country":"Brazil","device":"iOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":561,"user":"u33","at":"2026-12-15T04:24:51+00:00","country":"France","device":"Android","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":560,"user":"u08","at":"2026-12-15T04:10:42+00:00","country":"India","device":"Linux","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":559,"user":"u07","at":"2026-12-15T04:10:40+00:00","country":"Japan","device":"Android","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":558,"user":"u33","at":"2026-12-15T04:03:37+00:00","country":"Singapore","device":"Linux","failures":0,"score":43.66,"source":"test","status":"open","version":0,"flagged":true},{"id":557,"user":"u06","at":"2026-12-15T04:00:04+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":556,"user":"u47","at":"2026-12-15T03:53:02+00:00","country":"Brazil","device":"macOS","failures":5,"score":34.33,"source":"test","status":"open","version":0,"flagged":true},{"id":555,"user":"u20","at":"2026-12-15T03:49:10+00:00","country":"Japan","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":554,"user":"u32","at":"2026-12-15T03:46:35+00:00","country":"Japan","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":553,"user":"u14","at":"2026-12-15T03:44:31+00:00","country":"Brazil","device":"Android","failures":4,"score":85.58,"source":"test","status":"open","version":0,"flagged":true},{"id":552,"user":"u25","at":"2026-12-15T03:28:24+00:00","country":"United States","device":"iOS","failures":0,"score":36.24,"source":"test","status":"open","version":0,"flagged":true},{"id":551,"user":"u40","at":"2026-12-15T03:26:49+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":550,"user":"u47","at":"2026-12-15T03:06:25+00:00","country":"Brazil","device":"iOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":549,"user":"u37","at":"2026-12-15T02:50:59+00:00","country":"India","device":"Windows","failures":1,"score":3.54,"source":"test","status":"open","version":0,"flagged":false},{"id":548,"user":"u32","at":"2026-12-15T02:28:42+00:00","country":"Japan","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":547,"user":"u12","at":"2026-12-15T01:55:50+00:00","country":"Spain","device":"Linux","failures":1,"score":3.54,"source":"test","status":"open","version":0,"flagged":false},{"id":546,"user":"u26","at":"2026-12-15T01:11:07+00:00","country":"Singapore","device":"Linux","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":545,"user":"u23","at":"2026-12-15T01:10:14+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":544,"user":"u20","at":"2026-12-15T00:27:07+00:00","country":"Japan","device":"Windows","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":543,"user":"u28","at":"2026-12-14T23:39:14+00:00","country":"Germany","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":542,"user":"u18","at":"2026-12-14T23:34:14+00:00","country":"Canada","device":"iOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":541,"user":"u41","at":"2026-12-14T23:29:56+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":540,"user":"u43","at":"2026-12-14T22:54:26+00:00","country":"Spain","device":"Android","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":539,"user":"u13","at":"2026-12-14T22:50:47+00:00","country":"India","device":"iOS","failures":2,"score":8.26,"source":"test","status":"open","version":0,"flagged":false},{"id":538,"user":"u10","at":"2026-12-14T22:44:45+00:00","country":"India","device":"Linux","failures":5,"score":99.32,"source":"test","status":"open","version":0,"flagged":true},{"id":537,"user":"u19","at":"2026-12-14T22:19:07+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":536,"user":"u19","at":"2026-12-14T22:11:20+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":535,"user":"u37","at":"2026-12-14T22:07:07+00:00","country":"India","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":534,"user":"u37","at":"2026-12-14T22:02:02+00:00","country":"India","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":533,"user":"u38","at":"2026-12-14T22:01:50+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":532,"user":"u13","at":"2026-12-14T21:54:09+00:00","country":"India","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":531,"user":"u29","at":"2026-12-14T21:49:02+00:00","country":"United States","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":530,"user":"u43","at":"2026-12-14T21:31:29+00:00","country":"Australia","device":"iOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":529,"user":"u19","at":"2026-12-14T20:29:51+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":528,"user":"u08","at":"2026-12-14T19:58:27+00:00","country":"India","device":"Linux","failures":1,"score":50.54,"source":"test","status":"open","version":0,"flagged":true},{"id":527,"user":"u48","at":"2026-12-14T19:51:57+00:00","country":"Spain","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":526,"user":"u33","at":"2026-12-14T19:20:52+00:00","country":"Australia","device":"iOS","failures":3,"score":97.83,"source":"test","status":"open","version":0,"flagged":true},{"id":525,"user":"u42","at":"2026-12-14T19:10:20+00:00","country":"Canada","device":"Windows","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":524,"user":"u37","at":"2026-12-14T18:58:49+00:00","country":"India","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":523,"user":"u43","at":"2026-12-14T18:51:03+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":522,"user":"u36","at":"2026-12-14T18:48:25+00:00","country":"Spain","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":521,"user":"u19","at":"2026-12-14T18:42:32+00:00","country":"Australia","device":"Android","failures":4,"score":2.09,"source":"test","status":"open","version":0,"flagged":false},{"id":520,"user":"u19","at":"2026-12-14T18:35:54+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":519,"user":"u29","at":"2026-12-14T18:34:16+00:00","country":"United States","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":518,"user":"u24","at":"2026-12-14T18:33:26+00:00","country":"Spain","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":517,"user":"u44","at":"2026-12-14T18:13:01+00:00","country":"Japan","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":516,"user":"u45","at":"2026-12-14T18:09:15+00:00","country":"France","device":"macOS","failures":8,"score":48.45,"source":"test","status":"open","version":0,"flagged":true},{"id":515,"user":"u31","at":"2026-12-14T17:57:34+00:00","country":"Australia","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":514,"user":"u48","at":"2026-12-14T17:50:50+00:00","country":"Spain","device":"iOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":513,"user":"u45","at":"2026-12-14T17:33:31+00:00","country":"France","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":512,"user":"u27","at":"2026-12-14T17:32:46+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":511,"user":"u46","at":"2026-12-14T17:30:13+00:00","country":"Netherlands","device":"iOS","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":510,"user":"u20","at":"2026-12-14T17:15:12+00:00","country":"Japan","device":"Linux","failures":0,"score":21.78,"source":"test","status":"open","version":0,"flagged":false},{"id":509,"user":"u15","at":"2026-12-14T17:13:51+00:00","country":"United Kingdom","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":508,"user":"u16","at":"2026-12-14T17:08:27+00:00","country":"Germany","device":"iOS","failures":4,"score":2.09,"source":"test","status":"open","version":0,"flagged":false},{"id":507,"user":"u46","at":"2026-12-14T17:06:04+00:00","country":"Netherlands","device":"iOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":506,"user":"u43","at":"2026-12-14T16:57:00+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":505,"user":"u30","at":"2026-12-14T16:52:24+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":504,"user":"u35","at":"2026-12-14T16:40:13+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":503,"user":"u43","at":"2026-12-14T16:29:04+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":502,"user":"u15","at":"2026-12-14T16:27:26+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":501,"user":"u35","at":"2026-12-14T16:06:47+00:00","country":"Brazil","device":"Linux","failures":3,"score":1.17,"source":"test","status":"open","version":0,"flagged":false},{"id":500,"user":"u25","at":"2026-12-14T16:03:57+00:00","country":"India","device":"Windows","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":499,"user":"u38","at":"2026-12-14T15:53:30+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":498,"user":"u48","at":"2026-12-14T15:47:52+00:00","country":"Spain","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":497,"user":"u29","at":"2026-12-14T15:38:20+00:00","country":"United States","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":496,"user":"u30","at":"2026-12-14T15:01:44+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":495,"user":"u14","at":"2026-12-14T14:57:18+00:00","country":"Singapore","device":"macOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":494,"user":"u25","at":"2026-12-14T14:50:36+00:00","country":"India","device":"Linux","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":493,"user":"u31","at":"2026-12-14T14:47:12+00:00","country":"Australia","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":492,"user":"u44","at":"2026-12-14T14:39:14+00:00","country":"Japan","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":491,"user":"u25","at":"2026-12-14T14:38:41+00:00","country":"India","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":490,"user":"u38","at":"2026-12-14T14:36:36+00:00","country":"United States","device":"Windows","failures":3,"score":24.83,"source":"test","status":"open","version":0,"flagged":true},{"id":489,"user":"u36","at":"2026-12-14T14:32:21+00:00","country":"Spain","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":488,"user":"u31","at":"2026-12-14T14:25:18+00:00","country":"Australia","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":487,"user":"u27","at":"2026-12-14T14:25:16+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":486,"user":"u03","at":"2026-12-14T14:00:31+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":485,"user":"u17","at":"2026-12-14T13:58:16+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":484,"user":"u25","at":"2026-12-14T13:55:51+00:00","country":"India","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":483,"user":"u07","at":"2026-12-14T13:46:19+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":482,"user":"u31","at":"2026-12-14T13:38:21+00:00","country":"Australia","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":481,"user":"u15","at":"2026-12-14T13:30:28+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":480,"user":"u39","at":"2026-12-14T13:27:10+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":479,"user":"u15","at":"2026-12-14T13:06:41+00:00","country":"United Kingdom","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":478,"user":"u15","at":"2026-12-14T13:01:23+00:00","country":"United Kingdom","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":477,"user":"u46","at":"2026-12-14T12:59:24+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":476,"user":"u24","at":"2026-12-14T12:46:45+00:00","country":"Spain","device":"Android","failures":4,"score":2.09,"source":"test","status":"open","version":0,"flagged":false},{"id":475,"user":"u24","at":"2026-12-14T12:43:40+00:00","country":"France","device":"Windows","failures":0,"score":43.66,"source":"test","status":"open","version":0,"flagged":true},{"id":474,"user":"u46","at":"2026-12-14T12:17:31+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":473,"user":"u26","at":"2026-12-14T12:01:34+00:00","country":"Singapore","device":"Windows","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":472,"user":"u41","at":"2026-12-14T11:54:37+00:00","country":"Singapore","device":"Android","failures":1,"score":93.3,"source":"test","status":"open","version":0,"flagged":true},{"id":471,"user":"u04","at":"2026-12-14T11:32:25+00:00","country":"Germany","device":"iOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":470,"user":"u32","at":"2026-12-14T11:25:34+00:00","country":"Japan","device":"macOS","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":469,"user":"u22","at":"2026-12-14T11:22:16+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":468,"user":"u26","at":"2026-12-14T10:42:31+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":467,"user":"u14","at":"2026-12-14T10:39:59+00:00","country":"Singapore","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":466,"user":"u24","at":"2026-12-14T10:29:00+00:00","country":"Spain","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":465,"user":"u04","at":"2026-12-14T10:27:19+00:00","country":"Germany","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":464,"user":"u30","at":"2026-12-14T10:23:31+00:00","country":"Germany","device":"Linux","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":463,"user":"u15","at":"2026-12-14T10:21:02+00:00","country":"United Kingdom","device":"iOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":462,"user":"u39","at":"2026-12-14T10:19:56+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":461,"user":"u10","at":"2026-12-14T10:16:36+00:00","country":"Netherlands","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":460,"user":"u22","at":"2026-12-14T10:12:44+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":459,"user":"u14","at":"2026-12-14T10:03:07+00:00","country":"Singapore","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":458,"user":"u05","at":"2026-12-14T09:49:22+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":457,"user":"u15","at":"2026-12-14T09:42:25+00:00","country":"Australia","device":"macOS","failures":2,"score":15.52,"source":"test","status":"open","version":0,"flagged":false},{"id":456,"user":"u20","at":"2026-12-14T09:39:53+00:00","country":"Japan","device":"Windows","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":455,"user":"u03","at":"2026-12-14T09:33:25+00:00","country":"Japan","device":"Android","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":454,"user":"u20","at":"2026-12-14T09:31:38+00:00","country":"Japan","device":"iOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":453,"user":"u15","at":"2026-12-14T09:23:31+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":452,"user":"u39","at":"2026-12-14T09:18:26+00:00","country":"United Kingdom","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":451,"user":"u07","at":"2026-12-14T09:12:21+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":450,"user":"u04","at":"2026-12-14T08:55:21+00:00","country":"Germany","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":449,"user":"u44","at":"2026-12-14T08:45:23+00:00","country":"Japan","device":"Android","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":448,"user":"u41","at":"2026-12-14T08:28:28+00:00","country":"United States","device":"macOS","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":447,"user":"u26","at":"2026-12-14T07:52:07+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":446,"user":"u33","at":"2026-12-14T07:44:28+00:00","country":"France","device":"Windows","failures":3,"score":1.17,"source":"test","status":"open","version":0,"flagged":false},{"id":445,"user":"u33","at":"2026-12-14T07:41:02+00:00","country":"France","device":"Windows","failures":3,"score":1.17,"source":"test","status":"open","version":0,"flagged":false},{"id":444,"user":"u23","at":"2026-12-14T07:38:57+00:00","country":"Brazil","device":"Linux","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":443,"user":"u33","at":"2026-12-14T07:38:53+00:00","country":"France","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":442,"user":"u05","at":"2026-12-14T07:36:46+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":441,"user":"u22","at":"2026-12-14T06:22:21+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":440,"user":"u28","at":"2026-12-14T06:14:58+00:00","country":"Germany","device":"Windows","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":439,"user":"u08","at":"2026-12-14T06:04:33+00:00","country":"Japan","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":438,"user":"u24","at":"2026-12-14T06:04:29+00:00","country":"Singapore","device":"Windows","failures":5,"score":99.32,"source":"test","status":"open","version":0,"flagged":true},{"id":437,"user":"u28","at":"2026-12-14T05:38:23+00:00","country":"Germany","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":436,"user":"u09","at":"2026-12-14T05:34:22+00:00","country":"France","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":435,"user":"u02","at":"2026-12-14T05:21:43+00:00","country":"Singapore","device":"iOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":434,"user":"u33","at":"2026-12-14T05:01:00+00:00","country":"France","device":"macOS","failures":3,"score":13.92,"source":"test","status":"open","version":0,"flagged":false},{"id":433,"user":"u18","at":"2026-12-14T04:55:31+00:00","country":"Canada","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":432,"user":"u04","at":"2026-12-14T03:55:49+00:00","country":"United States","device":"Linux","failures":6,"score":99.62,"source":"test","status":"open","version":0,"flagged":true},{"id":431,"user":"u23","at":"2026-12-14T03:36:06+00:00","country":"Brazil","device":"Linux","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":430,"user":"u41","at":"2026-12-14T03:30:00+00:00","country":"United States","device":"Windows","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":429,"user":"u22","at":"2026-12-14T03:22:27+00:00","country":"Netherlands","device":"macOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":428,"user":"u40","at":"2026-12-14T03:03:33+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":427,"user":"u36","at":"2026-12-14T02:47:40+00:00","country":"Spain","device":"Windows","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":426,"user":"u32","at":"2026-12-14T02:33:05+00:00","country":"Japan","device":"Windows","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":425,"user":"u06","at":"2026-12-14T02:29:23+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":424,"user":"u33","at":"2026-12-14T01:32:57+00:00","country":"France","device":"macOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":423,"user":"u35","at":"2026-12-14T01:29:53+00:00","country":"Brazil","device":"Android","failures":2,"score":8.26,"source":"test","status":"open","version":0,"flagged":false},{"id":422,"user":"u08","at":"2026-12-14T01:27:16+00:00","country":"Japan","device":"Linux","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":421,"user":"u28","at":"2026-12-14T01:23:48+00:00","country":"Germany","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":420,"user":"u08","at":"2026-12-14T00:44:52+00:00","country":"Japan","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":419,"user":"u18","at":"2026-12-14T00:44:14+00:00","country":"Canada","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":418,"user":"u12","at":"2026-12-14T00:39:27+00:00","country":"Spain","device":"Linux","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":417,"user":"u08","at":"2026-12-14T00:05:58+00:00","country":"Japan","device":"Linux","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":416,"user":"u27","at":"2026-12-13T23:29:28+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":415,"user":"u35","at":"2026-12-13T23:23:20+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":414,"user":"u28","at":"2026-12-13T23:22:41+00:00","country":"Germany","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":413,"user":"u25","at":"2026-12-13T23:18:45+00:00","country":"India","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":412,"user":"u18","at":"2026-12-13T22:49:59+00:00","country":"Canada","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":411,"user":"u29","at":"2026-12-13T22:39:38+00:00","country":"United States","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":410,"user":"u06","at":"2026-12-13T22:37:00+00:00","country":"France","device":"Linux","failures":2,"score":64.75,"source":"test","status":"open","version":0,"flagged":true},{"id":409,"user":"u30","at":"2026-12-13T22:30:11+00:00","country":"Canada","device":"Linux","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":408,"user":"u27","at":"2026-12-13T21:37:39+00:00","country":"United Kingdom","device":"Android","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":407,"user":"u29","at":"2026-12-13T21:36:42+00:00","country":"United States","device":"iOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":406,"user":"u45","at":"2026-12-13T21:23:50+00:00","country":"France","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":405,"user":"u18","at":"2026-12-13T21:12:43+00:00","country":"Canada","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":404,"user":"u27","at":"2026-12-13T21:08:33+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":403,"user":"u29","at":"2026-12-13T20:55:58+00:00","country":"United States","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":402,"user":"u43","at":"2026-12-13T20:43:30+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":401,"user":"u43","at":"2026-12-13T20:37:22+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":400,"user":"u36","at":"2026-12-13T19:56:31+00:00","country":"Spain","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":399,"user":"u18","at":"2026-12-13T19:30:01+00:00","country":"Canada","device":"macOS","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":398,"user":"u20","at":"2026-12-13T18:56:55+00:00","country":"Japan","device":"Windows","failures":1,"score":3.54,"source":"test","status":"open","version":0,"flagged":false},{"id":397,"user":"u19","at":"2026-12-13T18:45:55+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":396,"user":"u38","at":"2026-12-13T18:39:21+00:00","country":"Singapore","device":"iOS","failures":2,"score":8.26,"source":"test","status":"open","version":0,"flagged":false},{"id":395,"user":"u11","at":"2026-12-13T18:23:40+00:00","country":"Brazil","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":394,"user":"u43","at":"2026-12-13T18:00:12+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":393,"user":"u34","at":"2026-12-13T17:55:36+00:00","country":"Netherlands","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":392,"user":"u27","at":"2026-12-13T17:46:36+00:00","country":"United Kingdom","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":391,"user":"u30","at":"2026-12-13T17:32:08+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":390,"user":"u48","at":"2026-12-13T17:27:40+00:00","country":"Spain","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":389,"user":"u30","at":"2026-12-13T17:25:45+00:00","country":"Canada","device":"Linux","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":388,"user":"u15","at":"2026-12-13T17:08:08+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":387,"user":"u24","at":"2026-12-13T17:01:11+00:00","country":"Spain","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":386,"user":"u42","at":"2026-12-13T16:48:02+00:00","country":"Canada","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":385,"user":"u27","at":"2026-12-13T16:39:07+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":384,"user":"u15","at":"2026-12-13T16:30:45+00:00","country":"United Kingdom","device":"Windows","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":383,"user":"u16","at":"2026-12-13T16:12:08+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":382,"user":"u05","at":"2026-12-13T16:00:58+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":381,"user":"u11","at":"2026-12-13T15:59:40+00:00","country":"Brazil","device":"Linux","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":380,"user":"u34","at":"2026-12-13T15:13:03+00:00","country":"Netherlands","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":379,"user":"u03","at":"2026-12-13T15:01:17+00:00","country":"United Kingdom","device":"Android","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":378,"user":"u34","at":"2026-12-13T14:59:38+00:00","country":"Netherlands","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":377,"user":"u24","at":"2026-12-13T14:38:16+00:00","country":"Spain","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":376,"user":"u09","at":"2026-12-13T14:37:30+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":375,"user":"u21","at":"2026-12-13T14:36:43+00:00","country":"France","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":374,"user":"u48","at":"2026-12-13T14:24:15+00:00","country":"Spain","device":"Linux","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":373,"user":"u37","at":"2026-12-13T14:02:20+00:00","country":"India","device":"Windows","failures":5,"score":3.69,"source":"test","status":"open","version":0,"flagged":false},{"id":372,"user":"u29","at":"2026-12-13T13:48:17+00:00","country":"United States","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":371,"user":"u44","at":"2026-12-13T13:45:51+00:00","country":"Japan","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":370,"user":"u10","at":"2026-12-13T13:38:24+00:00","country":"Brazil","device":"Windows","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":369,"user":"u44","at":"2026-12-13T13:27:11+00:00","country":"Japan","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":368,"user":"u07","at":"2026-12-13T13:26:52+00:00","country":"Australia","device":"Android","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":367,"user":"u48","at":"2026-12-13T13:14:14+00:00","country":"Spain","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":366,"user":"u09","at":"2026-12-13T13:12:54+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":365,"user":"u04","at":"2026-12-13T13:11:24+00:00","country":"Germany","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":364,"user":"u10","at":"2026-12-13T13:01:52+00:00","country":"Spain","device":"Windows","failures":1,"score":9.27,"source":"test","status":"open","version":0,"flagged":false},{"id":363,"user":"u44","at":"2026-12-13T12:58:24+00:00","country":"Japan","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":362,"user":"u22","at":"2026-12-13T12:44:46+00:00","country":"Brazil","device":"iOS","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":361,"user":"u37","at":"2026-12-13T12:18:43+00:00","country":"France","device":"iOS","failures":0,"score":88.57,"source":"test","status":"open","version":0,"flagged":true},{"id":360,"user":"u07","at":"2026-12-13T12:08:31+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":359,"user":"u32","at":"2026-12-13T11:36:57+00:00","country":"Brazil","device":"Android","failures":4,"score":89.0,"source":"test","status":"open","version":0,"flagged":true},{"id":358,"user":"u11","at":"2026-12-13T11:30:26+00:00","country":"Singapore","device":"Android","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":357,"user":"u28","at":"2026-12-13T11:21:36+00:00","country":"Germany","device":"Windows","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":356,"user":"u31","at":"2026-12-13T11:07:54+00:00","country":"Australia","device":"Windows","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":355,"user":"u05","at":"2026-12-13T10:56:40+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":354,"user":"u21","at":"2026-12-13T10:55:53+00:00","country":"France","device":"Windows","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":353,"user":"u03","at":"2026-12-13T10:53:05+00:00","country":"United Kingdom","device":"Linux","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":352,"user":"u11","at":"2026-12-13T10:35:12+00:00","country":"Brazil","device":"Android","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":351,"user":"u12","at":"2026-12-13T10:24:13+00:00","country":"Spain","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":350,"user":"u16","at":"2026-12-13T10:18:11+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":349,"user":"u22","at":"2026-12-13T09:32:43+00:00","country":"Netherlands","device":"iOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":348,"user":"u15","at":"2026-12-13T09:17:48+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":347,"user":"u14","at":"2026-12-13T09:15:59+00:00","country":"Singapore","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":346,"user":"u02","at":"2026-12-13T09:03:09+00:00","country":"Singapore","device":"Windows","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":345,"user":"u27","at":"2026-12-13T09:01:34+00:00","country":"India","device":"iOS","failures":0,"score":88.57,"source":"test","status":"open","version":0,"flagged":true},{"id":344,"user":"u47","at":"2026-12-13T08:29:30+00:00","country":"Brazil","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":343,"user":"u33","at":"2026-12-13T08:25:14+00:00","country":"France","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":342,"user":"u07","at":"2026-12-13T08:11:36+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":341,"user":"u20","at":"2026-12-13T08:04:14+00:00","country":"Japan","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":340,"user":"u47","at":"2026-12-13T08:02:45+00:00","country":"Brazil","device":"iOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":339,"user":"u05","at":"2026-12-13T07:58:28+00:00","country":"United Kingdom","device":"Android","failures":4,"score":89.0,"source":"test","status":"open","version":0,"flagged":true},{"id":338,"user":"u26","at":"2026-12-13T07:57:34+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":337,"user":"u20","at":"2026-12-13T07:40:05+00:00","country":"Japan","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":336,"user":"u15","at":"2026-12-13T07:23:38+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":335,"user":"u09","at":"2026-12-13T07:13:26+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":334,"user":"u40","at":"2026-12-13T07:12:54+00:00","country":"Germany","device":"Linux","failures":8,"score":90.38,"source":"test","status":"open","version":0,"flagged":true},{"id":333,"user":"u24","at":"2026-12-13T07:11:52+00:00","country":"Spain","device":"macOS","failures":4,"score":74.41,"source":"test","status":"open","version":0,"flagged":true},{"id":332,"user":"u32","at":"2026-12-13T07:06:39+00:00","country":"Japan","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":331,"user":"u23","at":"2026-12-13T06:23:46+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":330,"user":"u39","at":"2026-12-13T06:19:24+00:00","country":"United Kingdom","device":"macOS","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":329,"user":"u47","at":"2026-12-13T05:55:47+00:00","country":"Brazil","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":328,"user":"u21","at":"2026-12-13T05:46:53+00:00","country":"France","device":"Linux","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":327,"user":"u40","at":"2026-12-13T05:42:53+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":326,"user":"u12","at":"2026-12-13T05:35:46+00:00","country":"Spain","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":325,"user":"u22","at":"2026-12-13T04:47:17+00:00","country":"Netherlands","device":"iOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":324,"user":"u32","at":"2026-12-13T04:30:47+00:00","country":"Japan","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":323,"user":"u30","at":"2026-12-13T04:26:32+00:00","country":"Canada","device":"Linux","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":322,"user":"u13","at":"2026-12-13T04:13:47+00:00","country":"India","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":321,"user":"u07","at":"2026-12-13T03:51:41+00:00","country":"Australia","device":"Linux","failures":0,"score":21.78,"source":"test","status":"open","version":0,"flagged":false},{"id":320,"user":"u23","at":"2026-12-13T03:10:51+00:00","country":"Singapore","device":"Linux","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":319,"user":"u26","at":"2026-12-13T02:55:30+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":318,"user":"u06","at":"2026-12-13T02:36:49+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":317,"user":"u32","at":"2026-12-13T02:21:48+00:00","country":"Japan","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":316,"user":"u28","at":"2026-12-13T02:13:11+00:00","country":"Germany","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":315,"user":"u06","at":"2026-12-13T01:49:44+00:00","country":"France","device":"Linux","failures":2,"score":15.52,"source":"test","status":"open","version":0,"flagged":false},{"id":314,"user":"u48","at":"2026-12-13T01:44:15+00:00","country":"United States","device":"iOS","failures":4,"score":85.58,"source":"test","status":"open","version":0,"flagged":true},{"id":313,"user":"u19","at":"2026-12-13T01:14:07+00:00","country":"Australia","device":"Android","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":312,"user":"u20","at":"2026-12-13T01:04:55+00:00","country":"Japan","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":311,"user":"u19","at":"2026-12-13T00:32:44+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":310,"user":"u42","at":"2026-12-13T00:12:41+00:00","country":"Canada","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":309,"user":"u23","at":"2026-12-12T22:34:54+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":308,"user":"u10","at":"2026-12-12T22:24:03+00:00","country":"India","device":"Windows","failures":2,"score":64.75,"source":"test","status":"open","version":0,"flagged":true},{"id":307,"user":"u36","at":"2026-12-12T22:18:37+00:00","country":"Spain","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":306,"user":"u40","at":"2026-12-12T22:03:40+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":305,"user":"u42","at":"2026-12-12T21:57:17+00:00","country":"Canada","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":304,"user":"u29","at":"2026-12-12T21:30:29+00:00","country":"United States","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":303,"user":"u19","at":"2026-12-12T21:13:06+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":302,"user":"u43","at":"2026-12-12T21:10:45+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":301,"user":"u45","at":"2026-12-12T21:09:02+00:00","country":"France","device":"Android","failures":8,"score":6.45,"source":"test","status":"open","version":0,"flagged":false},{"id":300,"user":"u40","at":"2026-12-12T20:55:24+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":299,"user":"u40","at":"2026-12-12T20:53:07+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":298,"user":"u18","at":"2026-12-12T20:39:39+00:00","country":"Canada","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":297,"user":"u42","at":"2026-12-12T20:29:02+00:00","country":"Canada","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":296,"user":"u44","at":"2026-12-12T20:22:45+00:00","country":"Japan","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":295,"user":"u36","at":"2026-12-12T20:07:43+00:00","country":"Spain","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":294,"user":"u38","at":"2026-12-12T20:07:16+00:00","country":"Singapore","device":"Android","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":293,"user":"u31","at":"2026-12-12T20:07:03+00:00","country":"Australia","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":292,"user":"u31","at":"2026-12-12T20:00:47+00:00","country":"Australia","device":"Android","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":291,"user":"u13","at":"2026-12-12T19:45:19+00:00","country":"India","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":290,"user":"u43","at":"2026-12-12T19:24:36+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":289,"user":"u35","at":"2026-12-12T18:54:17+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":288,"user":"u27","at":"2026-12-12T18:52:54+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":287,"user":"u37","at":"2026-12-12T18:25:49+00:00","country":"India","device":"macOS","failures":8,"score":48.45,"source":"test","status":"open","version":0,"flagged":true},{"id":286,"user":"u23","at":"2026-12-12T18:25:29+00:00","country":"Brazil","device":"Linux","failures":1,"score":3.54,"source":"test","status":"open","version":0,"flagged":false},{"id":285,"user":"u13","at":"2026-12-12T18:21:11+00:00","country":"India","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":284,"user":"u11","at":"2026-12-12T18:05:31+00:00","country":"Brazil","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":283,"user":"u31","at":"2026-12-12T18:02:20+00:00","country":"Australia","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":282,"user":"u25","at":"2026-12-12T17:43:58+00:00","country":"India","device":"iOS","failures":4,"score":2.09,"source":"test","status":"open","version":0,"flagged":false},{"id":281,"user":"u07","at":"2026-12-12T17:37:12+00:00","country":"Australia","device":"Linux","failures":3,"score":61.79,"source":"test","status":"open","version":0,"flagged":true},{"id":280,"user":"u36","at":"2026-12-12T17:22:02+00:00","country":"Australia","device":"Windows","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":279,"user":"u42","at":"2026-12-12T17:12:54+00:00","country":"Canada","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":278,"user":"u17","at":"2026-12-12T17:04:51+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":277,"user":"u48","at":"2026-12-12T16:57:51+00:00","country":"Spain","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":276,"user":"u19","at":"2026-12-12T16:57:38+00:00","country":"Australia","device":"Windows","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":275,"user":"u25","at":"2026-12-12T16:51:36+00:00","country":"India","device":"iOS","failures":3,"score":1.17,"source":"test","status":"open","version":0,"flagged":false},{"id":274,"user":"u08","at":"2026-12-12T16:31:10+00:00","country":"Japan","device":"Linux","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":273,"user":"u17","at":"2026-12-12T16:19:07+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":272,"user":"u34","at":"2026-12-12T16:14:31+00:00","country":"Netherlands","device":"Android","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":271,"user":"u16","at":"2026-12-12T15:46:41+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":270,"user":"u16","at":"2026-12-12T15:27:48+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":269,"user":"u21","at":"2026-12-12T15:15:56+00:00","country":"France","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":268,"user":"u45","at":"2026-12-12T14:48:16+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":267,"user":"u37","at":"2026-12-12T14:47:02+00:00","country":"India","device":"iOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":266,"user":"u07","at":"2026-12-12T14:33:23+00:00","country":"Australia","device":"Android","failures":4,"score":2.09,"source":"test","status":"open","version":0,"flagged":false},{"id":265,"user":"u48","at":"2026-12-12T14:31:30+00:00","country":"Spain","device":"iOS","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":264,"user":"u27","at":"2026-12-12T14:19:31+00:00","country":"United Kingdom","device":"Linux","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":263,"user":"u44","at":"2026-12-12T14:11:48+00:00","country":"Japan","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":262,"user":"u04","at":"2026-12-12T14:04:11+00:00","country":"Germany","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":261,"user":"u36","at":"2026-12-12T14:00:21+00:00","country":"Spain","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":260,"user":"u24","at":"2026-12-12T14:00:02+00:00","country":"Spain","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":259,"user":"u05","at":"2026-12-12T13:54:48+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":258,"user":"u15","at":"2026-12-12T13:35:10+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":257,"user":"u23","at":"2026-12-12T13:32:55+00:00","country":"France","device":"Windows","failures":5,"score":99.32,"source":"test","status":"open","version":0,"flagged":true},{"id":256,"user":"u27","at":"2026-12-12T13:24:20+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":255,"user":"u21","at":"2026-12-12T13:22:58+00:00","country":"France","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":254,"user":"u26","at":"2026-12-12T13:18:55+00:00","country":"Singapore","device":"Windows","failures":1,"score":3.54,"source":"test","status":"open","version":0,"flagged":false},{"id":253,"user":"u01","at":"2026-12-12T12:58:30+00:00","country":"India","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":252,"user":"u15","at":"2026-12-12T12:56:36+00:00","country":"United Kingdom","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":251,"user":"u31","at":"2026-12-12T12:13:09+00:00","country":"Australia","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":250,"user":"u07","at":"2026-12-12T11:41:09+00:00","country":"Australia","device":"Android","failures":5,"score":3.69,"source":"test","status":"open","version":0,"flagged":false},{"id":249,"user":"u05","at":"2026-12-12T11:25:11+00:00","country":"United States","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":248,"user":"u09","at":"2026-12-12T11:12:35+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":247,"user":"u30","at":"2026-12-12T11:12:04+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":246,"user":"u21","at":"2026-12-12T11:02:21+00:00","country":"France","device":"macOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":245,"user":"u14","at":"2026-12-12T10:59:16+00:00","country":"Singapore","device":"macOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":244,"user":"u03","at":"2026-12-12T10:35:30+00:00","country":"United Kingdom","device":"iOS","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":243,"user":"u04","at":"2026-12-12T10:35:02+00:00","country":"Germany","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":242,"user":"u15","at":"2026-12-12T10:20:31+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":241,"user":"u01","at":"2026-12-12T10:11:07+00:00","country":"India","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":240,"user":"u12","at":"2026-12-12T10:06:55+00:00","country":"Spain","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":239,"user":"u11","at":"2026-12-12T10:02:21+00:00","country":"Germany","device":"Android","failures":1,"score":9.27,"source":"test","status":"open","version":0,"flagged":false},{"id":238,"user":"u28","at":"2026-12-12T09:57:23+00:00","country":"France","device":"Windows","failures":0,"score":36.24,"source":"test","status":"open","version":0,"flagged":true},{"id":237,"user":"u10","at":"2026-12-12T09:52:42+00:00","country":"Netherlands","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":236,"user":"u16","at":"2026-12-12T09:41:20+00:00","country":"Germany","device":"Windows","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":235,"user":"u14","at":"2026-12-12T09:27:21+00:00","country":"Singapore","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":234,"user":"u11","at":"2026-12-12T09:15:12+00:00","country":"Brazil","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":233,"user":"u48","at":"2026-12-12T09:10:41+00:00","country":"Spain","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":232,"user":"u48","at":"2026-12-12T09:10:21+00:00","country":"Spain","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":231,"user":"u16","at":"2026-12-12T07:59:17+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":230,"user":"u28","at":"2026-12-12T07:49:11+00:00","country":"Germany","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":229,"user":"u12","at":"2026-12-12T07:32:07+00:00","country":"Spain","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":228,"user":"u34","at":"2026-12-12T07:18:41+00:00","country":"Netherlands","device":"Android","failures":2,"score":6.19,"source":"test","status":"open","version":0,"flagged":false},{"id":227,"user":"u47","at":"2026-12-12T07:05:10+00:00","country":"Brazil","device":"iOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":226,"user":"u23","at":"2026-12-12T07:02:12+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":225,"user":"u05","at":"2026-12-12T06:57:42+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":224,"user":"u14","at":"2026-12-12T06:49:16+00:00","country":"Singapore","device":"Linux","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":223,"user":"u08","at":"2026-12-12T06:28:47+00:00","country":"Japan","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":222,"user":"u23","at":"2026-12-12T06:13:39+00:00","country":"Brazil","device":"Linux","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":221,"user":"u23","at":"2026-12-12T06:05:37+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":220,"user":"u33","at":"2026-12-12T06:04:43+00:00","country":"Canada","device":"Windows","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":219,"user":"u28","at":"2026-12-12T05:47:19+00:00","country":"Germany","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":218,"user":"u02","at":"2026-12-12T05:35:41+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":217,"user":"u28","at":"2026-12-12T05:35:31+00:00","country":"Germany","device":"Windows","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":216,"user":"u40","at":"2026-12-12T04:30:23+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":215,"user":"u10","at":"2026-12-12T04:26:01+00:00","country":"France","device":"Windows","failures":2,"score":15.52,"source":"test","status":"open","version":0,"flagged":false},{"id":214,"user":"u47","at":"2026-12-12T04:22:06+00:00","country":"Brazil","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":213,"user":"u32","at":"2026-12-12T04:18:18+00:00","country":"Japan","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":212,"user":"u29","at":"2026-12-12T04:13:11+00:00","country":"United States","device":"Linux","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":211,"user":"u45","at":"2026-12-12T04:09:39+00:00","country":"France","device":"Android","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":210,"user":"u35","at":"2026-12-12T04:02:02+00:00","country":"Brazil","device":"Linux","failures":1,"score":3.54,"source":"test","status":"open","version":0,"flagged":false},{"id":209,"user":"u10","at":"2026-12-12T03:52:27+00:00","country":"Netherlands","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":208,"user":"u28","at":"2026-12-12T03:45:36+00:00","country":"Germany","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":207,"user":"u12","at":"2026-12-12T03:44:37+00:00","country":"Spain","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":206,"user":"u08","at":"2026-12-12T03:27:25+00:00","country":"Japan","device":"Linux","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":205,"user":"u41","at":"2026-12-12T02:19:46+00:00","country":"United States","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":204,"user":"u21","at":"2026-12-12T02:15:56+00:00","country":"France","device":"Windows","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":203,"user":"u23","at":"2026-12-12T02:11:49+00:00","country":"Brazil","device":"Linux","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":202,"user":"u29","at":"2026-12-12T02:08:08+00:00","country":"United States","device":"Linux","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":201,"user":"u43","at":"2026-12-12T01:57:39+00:00","country":"Australia","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":200,"user":"u15","at":"2026-12-12T01:23:15+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":199,"user":"u47","at":"2026-12-12T00:51:53+00:00","country":"Brazil","device":"iOS","failures":1,"score":3.54,"source":"test","status":"open","version":0,"flagged":false},{"id":198,"user":"u18","at":"2026-12-12T00:46:08+00:00","country":"Canada","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":197,"user":"u19","at":"2026-12-12T00:41:47+00:00","country":"Australia","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":196,"user":"u43","at":"2026-12-12T00:08:35+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":195,"user":"u22","at":"2026-12-11T23:57:45+00:00","country":"Germany","device":"Linux","failures":4,"score":98.78,"source":"test","status":"open","version":0,"flagged":true},{"id":194,"user":"u33","at":"2026-12-11T23:41:14+00:00","country":"France","device":"Android","failures":2,"score":8.26,"source":"test","status":"open","version":0,"flagged":false},{"id":193,"user":"u02","at":"2026-12-11T23:40:43+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":192,"user":"u41","at":"2026-12-11T23:29:39+00:00","country":"United States","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":191,"user":"u01","at":"2026-12-11T22:14:09+00:00","country":"India","device":"Windows","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":190,"user":"u45","at":"2026-12-11T21:48:23+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":189,"user":"u12","at":"2026-12-11T21:45:50+00:00","country":"Spain","device":"macOS","failures":0,"score":21.78,"source":"test","status":"open","version":0,"flagged":false},{"id":188,"user":"u25","at":"2026-12-11T21:39:13+00:00","country":"India","device":"iOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":187,"user":"u42","at":"2026-12-11T21:33:08+00:00","country":"Canada","device":"Linux","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":186,"user":"u45","at":"2026-12-11T21:12:00+00:00","country":"France","device":"macOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":185,"user":"u13","at":"2026-12-11T21:08:26+00:00","country":"India","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":184,"user":"u38","at":"2026-12-11T20:54:26+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":183,"user":"u36","at":"2026-12-11T20:35:04+00:00","country":"United Kingdom","device":"Windows","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":182,"user":"u40","at":"2026-12-11T20:21:30+00:00","country":"Germany","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":181,"user":"u40","at":"2026-12-11T20:17:58+00:00","country":"Germany","device":"Android","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":180,"user":"u36","at":"2026-12-11T20:11:29+00:00","country":"Spain","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":179,"user":"u38","at":"2026-12-11T19:56:23+00:00","country":"Singapore","device":"iOS","failures":6,"score":48.45,"source":"test","status":"open","version":0,"flagged":true},{"id":178,"user":"u19","at":"2026-12-11T19:44:51+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":177,"user":"u46","at":"2026-12-11T19:34:20+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":176,"user":"u29","at":"2026-12-11T19:32:51+00:00","country":"United States","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":175,"user":"u46","at":"2026-12-11T19:08:23+00:00","country":"Netherlands","device":"iOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":174,"user":"u17","at":"2026-12-11T18:52:20+00:00","country":"United States","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":173,"user":"u31","at":"2026-12-11T18:47:13+00:00","country":"Australia","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":172,"user":"u01","at":"2026-12-11T18:37:21+00:00","country":"India","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":171,"user":"u37","at":"2026-12-11T18:26:27+00:00","country":"India","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":170,"user":"u44","at":"2026-12-11T18:12:09+00:00","country":"Japan","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":169,"user":"u27","at":"2026-12-11T18:08:18+00:00","country":"United Kingdom","device":"Linux","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":168,"user":"u27","at":"2026-12-11T18:06:59+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":167,"user":"u27","at":"2026-12-11T17:42:07+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":166,"user":"u37","at":"2026-12-11T17:32:35+00:00","country":"India","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":165,"user":"u46","at":"2026-12-11T17:23:09+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":164,"user":"u25","at":"2026-12-11T17:08:21+00:00","country":"India","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":163,"user":"u29","at":"2026-12-11T17:07:30+00:00","country":"United States","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":162,"user":"u12","at":"2026-12-11T17:03:28+00:00","country":"Spain","device":"Linux","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":161,"user":"u24","at":"2026-12-11T16:42:14+00:00","country":"Spain","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":160,"user":"u48","at":"2026-12-11T16:35:43+00:00","country":"Spain","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":159,"user":"u46","at":"2026-12-11T16:31:02+00:00","country":"Netherlands","device":"iOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":158,"user":"u48","at":"2026-12-11T15:59:52+00:00","country":"Spain","device":"Android","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":157,"user":"u30","at":"2026-12-11T15:29:41+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":156,"user":"u39","at":"2026-12-11T15:24:34+00:00","country":"United Kingdom","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":155,"user":"u26","at":"2026-12-11T14:10:22+00:00","country":"Singapore","device":"Windows","failures":1,"score":3.54,"source":"test","status":"open","version":0,"flagged":false},{"id":154,"user":"u36","at":"2026-12-11T14:07:42+00:00","country":"Spain","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":153,"user":"u13","at":"2026-12-11T13:57:43+00:00","country":"India","device":"macOS","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":152,"user":"u11","at":"2026-12-11T13:55:10+00:00","country":"Brazil","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":151,"user":"u07","at":"2026-12-11T13:45:16+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":150,"user":"u30","at":"2026-12-11T13:25:31+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":149,"user":"u39","at":"2026-12-11T13:12:22+00:00","country":"United Kingdom","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":148,"user":"u11","at":"2026-12-11T13:04:48+00:00","country":"Brazil","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":147,"user":"u15","at":"2026-12-11T13:02:24+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":146,"user":"u12","at":"2026-12-11T12:57:46+00:00","country":"Spain","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":145,"user":"u07","at":"2026-12-11T12:14:55+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":144,"user":"u43","at":"2026-12-11T11:57:31+00:00","country":"Australia","device":"Linux","failures":6,"score":90.38,"source":"test","status":"open","version":0,"flagged":true},{"id":143,"user":"u40","at":"2026-12-11T11:53:19+00:00","country":"Germany","device":"Windows","failures":6,"score":90.38,"source":"test","status":"open","version":0,"flagged":true},{"id":142,"user":"u09","at":"2026-12-11T11:27:18+00:00","country":"France","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":141,"user":"u30","at":"2026-12-11T11:15:04+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":140,"user":"u09","at":"2026-12-11T11:07:42+00:00","country":"France","device":"Windows","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":139,"user":"u31","at":"2026-12-11T11:00:46+00:00","country":"Australia","device":"Android","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":138,"user":"u39","at":"2026-12-11T10:54:26+00:00","country":"United Kingdom","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":137,"user":"u11","at":"2026-12-11T10:37:10+00:00","country":"Spain","device":"Android","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":136,"user":"u35","at":"2026-12-11T10:29:12+00:00","country":"Brazil","device":"iOS","failures":2,"score":47.36,"source":"test","status":"open","version":0,"flagged":true},{"id":135,"user":"u07","at":"2026-12-11T10:27:49+00:00","country":"Australia","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":134,"user":"u11","at":"2026-12-11T10:19:21+00:00","country":"Brazil","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":133,"user":"u31","at":"2026-12-11T10:06:22+00:00","country":"Australia","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":132,"user":"u29","at":"2026-12-11T10:04:22+00:00","country":"United States","device":"Linux","failures":2,"score":6.19,"source":"test","status":"open","version":0,"flagged":false},{"id":131,"user":"u24","at":"2026-12-11T09:52:05+00:00","country":"Spain","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":130,"user":"u15","at":"2026-12-11T09:50:00+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":129,"user":"u26","at":"2026-12-11T09:38:06+00:00","country":"Singapore","device":"Linux","failures":3,"score":13.92,"source":"test","status":"open","version":0,"flagged":false},{"id":128,"user":"u15","at":"2026-12-11T09:34:31+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":127,"user":"u48","at":"2026-12-11T09:31:13+00:00","country":"Spain","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":126,"user":"u24","at":"2026-12-11T09:31:08+00:00","country":"Spain","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":125,"user":"u32","at":"2026-12-11T09:26:38+00:00","country":"Japan","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":124,"user":"u06","at":"2026-12-11T09:11:07+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":123,"user":"u39","at":"2026-12-11T08:54:21+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":122,"user":"u22","at":"2026-12-11T08:23:33+00:00","country":"Netherlands","device":"Android","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":121,"user":"u47","at":"2026-12-11T08:21:58+00:00","country":"Brazil","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":120,"user":"u28","at":"2026-12-11T07:56:54+00:00","country":"Germany","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":119,"user":"u14","at":"2026-12-11T07:21:28+00:00","country":"Singapore","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":118,"user":"u20","at":"2026-12-11T06:42:21+00:00","country":"Japan","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":117,"user":"u21","at":"2026-12-11T06:02:52+00:00","country":"France","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":116,"user":"u22","at":"2026-12-11T06:01:03+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":115,"user":"u28","at":"2026-12-11T05:58:33+00:00","country":"Germany","device":"macOS","failures":2,"score":8.26,"source":"test","status":"open","version":0,"flagged":false},{"id":114,"user":"u34","at":"2026-12-11T05:56:54+00:00","country":"Netherlands","device":"Android","failures":1,"score":3.54,"source":"test","status":"open","version":0,"flagged":false},{"id":113,"user":"u10","at":"2026-12-11T05:48:52+00:00","country":"Japan","device":"Windows","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":112,"user":"u12","at":"2026-12-11T05:43:36+00:00","country":"Spain","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":111,"user":"u06","at":"2026-12-11T05:22:50+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":110,"user":"u23","at":"2026-12-11T05:14:13+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":109,"user":"u33","at":"2026-12-11T05:08:56+00:00","country":"France","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":108,"user":"u22","at":"2026-12-11T05:04:07+00:00","country":"Netherlands","device":"iOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":107,"user":"u11","at":"2026-12-11T04:32:18+00:00","country":"Brazil","device":"Windows","failures":8,"score":90.38,"source":"test","status":"open","version":0,"flagged":true},{"id":106,"user":"u41","at":"2026-12-11T04:22:34+00:00","country":"United States","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":105,"user":"u33","at":"2026-12-11T03:59:59+00:00","country":"France","device":"Windows","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":104,"user":"u08","at":"2026-12-11T03:48:45+00:00","country":"Japan","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":103,"user":"u22","at":"2026-12-11T03:48:23+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":102,"user":"u47","at":"2026-12-11T03:34:36+00:00","country":"Brazil","device":"iOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":101,"user":"u28","at":"2026-12-11T03:19:37+00:00","country":"Germany","device":"iOS","failures":1,"score":4.77,"source":"test","status":"open","version":0,"flagged":false},{"id":100,"user":"u02","at":"2026-12-11T03:19:29+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":99,"user":"u28","at":"2026-12-11T03:00:04+00:00","country":"Germany","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":98,"user":"u32","at":"2026-12-11T01:40:51+00:00","country":"Japan","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":97,"user":"u02","at":"2026-12-11T01:40:47+00:00","country":"India","device":"Windows","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":96,"user":"u08","at":"2026-12-11T01:03:04+00:00","country":"Japan","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":95,"user":"u38","at":"2026-12-10T23:56:13+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":94,"user":"u02","at":"2026-12-10T23:40:35+00:00","country":"Singapore","device":"Windows","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":93,"user":"u28","at":"2026-12-10T23:23:32+00:00","country":"Germany","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":92,"user":"u02","at":"2026-12-10T23:17:49+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":91,"user":"u08","at":"2026-12-10T22:52:39+00:00","country":"Japan","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":90,"user":"u35","at":"2026-12-10T22:34:19+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":89,"user":"u02","at":"2026-12-10T22:30:04+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":88,"user":"u41","at":"2026-12-10T22:25:46+00:00","country":"United States","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":87,"user":"u22","at":"2026-12-10T22:22:49+00:00","country":"Netherlands","device":"iOS","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":86,"user":"u36","at":"2026-12-10T22:12:31+00:00","country":"Spain","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":85,"user":"u02","at":"2026-12-10T21:43:52+00:00","country":"Singapore","device":"Windows","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":84,"user":"u25","at":"2026-12-10T21:40:38+00:00","country":"India","device":"macOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":83,"user":"u25","at":"2026-12-10T21:32:42+00:00","country":"India","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":82,"user":"u19","at":"2026-12-10T21:20:20+00:00","country":"Australia","device":"Android","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":81,"user":"u41","at":"2026-12-10T20:38:29+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":80,"user":"u34","at":"2026-12-10T20:21:13+00:00","country":"Netherlands","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":79,"user":"u21","at":"2026-12-10T19:42:39+00:00","country":"France","device":"Windows","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":78,"user":"u43","at":"2026-12-10T19:38:53+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":77,"user":"u38","at":"2026-12-10T19:25:49+00:00","country":"United States","device":"macOS","failures":6,"score":96.32,"source":"test","status":"open","version":0,"flagged":true},{"id":76,"user":"u13","at":"2026-12-10T19:24:22+00:00","country":"India","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":75,"user":"u27","at":"2026-12-10T19:18:17+00:00","country":"United Kingdom","device":"Android","failures":3,"score":1.17,"source":"test","status":"open","version":0,"flagged":false},{"id":74,"user":"u48","at":"2026-12-10T19:17:28+00:00","country":"Spain","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":73,"user":"u44","at":"2026-12-10T19:05:14+00:00","country":"Japan","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":72,"user":"u13","at":"2026-12-10T18:59:38+00:00","country":"Australia","device":"iOS","failures":6,"score":96.32,"source":"test","status":"open","version":0,"flagged":true},{"id":71,"user":"u35","at":"2026-12-10T18:48:13+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":70,"user":"u44","at":"2026-12-10T18:35:28+00:00","country":"Japan","device":"Android","failures":3,"score":1.17,"source":"test","status":"open","version":0,"flagged":false},{"id":69,"user":"u42","at":"2026-12-10T18:20:23+00:00","country":"Canada","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":68,"user":"u29","at":"2026-12-10T18:12:34+00:00","country":"United States","device":"Windows","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":67,"user":"u37","at":"2026-12-10T17:49:11+00:00","country":"India","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":66,"user":"u19","at":"2026-12-10T17:22:15+00:00","country":"Australia","device":"macOS","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":65,"user":"u34","at":"2026-12-10T17:09:23+00:00","country":"Netherlands","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":64,"user":"u19","at":"2026-12-10T16:29:06+00:00","country":"Australia","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":63,"user":"u42","at":"2026-12-10T16:20:14+00:00","country":"Singapore","device":"Windows","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":62,"user":"u17","at":"2026-12-10T16:12:47+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":61,"user":"u44","at":"2026-12-10T15:59:45+00:00","country":"Japan","device":"iOS","failures":5,"score":34.33,"source":"test","status":"open","version":0,"flagged":true},{"id":60,"user":"u29","at":"2026-12-10T15:57:05+00:00","country":"United States","device":"Linux","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":59,"user":"u25","at":"2026-12-10T15:42:07+00:00","country":"India","device":"iOS","failures":5,"score":3.69,"source":"test","status":"open","version":0,"flagged":false},{"id":58,"user":"u11","at":"2026-12-10T15:39:56+00:00","country":"Brazil","device":"Android","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":57,"user":"u39","at":"2026-12-10T15:24:20+00:00","country":"United Kingdom","device":"Android","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":56,"user":"u36","at":"2026-12-10T15:20:23+00:00","country":"France","device":"Linux","failures":1,"score":58.21,"source":"test","status":"open","version":0,"flagged":true},{"id":55,"user":"u45","at":"2026-12-10T14:57:34+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":54,"user":"u27","at":"2026-12-10T14:44:33+00:00","country":"United Kingdom","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":53,"user":"u37","at":"2026-12-10T14:29:10+00:00","country":"Brazil","device":"Windows","failures":5,"score":51.63,"source":"test","status":"open","version":0,"flagged":true},{"id":52,"user":"u01","at":"2026-12-10T14:19:06+00:00","country":"India","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":51,"user":"u25","at":"2026-12-10T13:59:57+00:00","country":"India","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":50,"user":"u16","at":"2026-12-10T13:42:02+00:00","country":"France","device":"Windows","failures":1,"score":58.21,"source":"test","status":"open","version":0,"flagged":true},{"id":49,"user":"u31","at":"2026-12-10T13:05:17+00:00","country":"Australia","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":48,"user":"u44","at":"2026-12-10T12:55:17+00:00","country":"Japan","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":47,"user":"u45","at":"2026-12-10T12:50:16+00:00","country":"Singapore","device":"Android","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":46,"user":"u46","at":"2026-12-10T12:28:18+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":45,"user":"u46","at":"2026-12-10T12:19:55+00:00","country":"Netherlands","device":"Windows","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":44,"user":"u11","at":"2026-12-10T12:11:23+00:00","country":"Brazil","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":43,"user":"u44","at":"2026-12-10T11:52:33+00:00","country":"Japan","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":42,"user":"u46","at":"2026-12-10T11:19:45+00:00","country":"Netherlands","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":41,"user":"u20","at":"2026-12-10T11:13:18+00:00","country":"Japan","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":40,"user":"u45","at":"2026-12-10T11:08:06+00:00","country":"France","device":"Android","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":39,"user":"u20","at":"2026-12-10T10:59:01+00:00","country":"Japan","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":38,"user":"u05","at":"2026-12-10T10:53:15+00:00","country":"United States","device":"Linux","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":37,"user":"u04","at":"2026-12-10T10:47:49+00:00","country":"Germany","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":36,"user":"u48","at":"2026-12-10T10:47:12+00:00","country":"Spain","device":"Linux","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":35,"user":"u09","at":"2026-12-10T10:46:48+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":34,"user":"u06","at":"2026-12-10T10:30:29+00:00","country":"Canada","device":"Linux","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":33,"user":"u30","at":"2026-12-10T10:23:53+00:00","country":"Canada","device":"Linux","failures":4,"score":2.09,"source":"test","status":"open","version":0,"flagged":false},{"id":32,"user":"u16","at":"2026-12-10T10:03:56+00:00","country":"Germany","device":"Linux","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":31,"user":"u27","at":"2026-12-10T10:02:29+00:00","country":"United Kingdom","device":"Linux","failures":1,"score":33.35,"source":"test","status":"open","version":0,"flagged":true},{"id":30,"user":"u02","at":"2026-12-10T10:01:36+00:00","country":"Singapore","device":"Windows","failures":0,"score":2.0,"source":"test","status":"open","version":0,"flagged":false},{"id":29,"user":"u47","at":"2026-12-10T10:01:33+00:00","country":"Brazil","device":"iOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":28,"user":"u05","at":"2026-12-10T09:56:24+00:00","country":"United States","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":27,"user":"u20","at":"2026-12-10T09:40:34+00:00","country":"Japan","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":26,"user":"u06","at":"2026-12-10T09:33:40+00:00","country":"Canada","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":25,"user":"u32","at":"2026-12-10T09:22:06+00:00","country":"Japan","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":24,"user":"u12","at":"2026-12-10T09:02:48+00:00","country":"Spain","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":23,"user":"u33","at":"2026-12-10T08:57:35+00:00","country":"France","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":22,"user":"u12","at":"2026-12-10T08:45:23+00:00","country":"Spain","device":"Linux","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":21,"user":"u32","at":"2026-12-10T08:16:32+00:00","country":"Singapore","device":"macOS","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":20,"user":"u09","at":"2026-12-10T07:55:59+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":19,"user":"u23","at":"2026-12-10T07:41:24+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":18,"user":"u09","at":"2026-12-10T07:05:40+00:00","country":"France","device":"Android","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":17,"user":"u32","at":"2026-12-10T06:40:39+00:00","country":"Japan","device":"Windows","failures":0,"score":2.71,"source":"test","status":"open","version":0,"flagged":false},{"id":16,"user":"u26","at":"2026-12-10T06:01:48+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":15,"user":"u12","at":"2026-12-10T05:43:58+00:00","country":"Spain","device":"Linux","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":14,"user":"u26","at":"2026-12-10T05:42:07+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":13,"user":"u33","at":"2026-12-10T05:36:24+00:00","country":"France","device":"Windows","failures":2,"score":0.66,"source":"test","status":"open","version":0,"flagged":false},{"id":12,"user":"u39","at":"2026-12-10T05:20:09+00:00","country":"United Kingdom","device":"macOS","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":11,"user":"u02","at":"2026-12-10T05:03:32+00:00","country":"Singapore","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":10,"user":"u21","at":"2026-12-10T04:29:22+00:00","country":"France","device":"Windows","failures":6,"score":40.8,"source":"test","status":"open","version":0,"flagged":true},{"id":9,"user":"u20","at":"2026-12-10T04:00:00+00:00","country":"Japan","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":8,"user":"u35","at":"2026-12-10T02:46:28+00:00","country":"Brazil","device":"Linux","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":7,"user":"u20","at":"2026-12-10T02:03:53+00:00","country":"Japan","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":6,"user":"u28","at":"2026-12-10T02:03:23+00:00","country":"Germany","device":"Windows","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false},{"id":5,"user":"u32","at":"2026-12-10T02:02:57+00:00","country":"Japan","device":"macOS","failures":1,"score":0.37,"source":"test","status":"open","version":0,"flagged":false},{"id":4,"user":"u20","at":"2026-12-10T01:17:19+00:00","country":"Netherlands","device":"Windows","failures":2,"score":15.52,"source":"test","status":"open","version":0,"flagged":false},{"id":3,"user":"u40","at":"2026-12-10T01:14:40+00:00","country":"Canada","device":"iOS","failures":0,"score":5.38,"source":"test","status":"open","version":0,"flagged":false},{"id":2,"user":"u48","at":"2026-12-10T00:43:35+00:00","country":"Spain","device":"macOS","failures":0,"score":21.78,"source":"test","status":"open","version":0,"flagged":false},{"id":1,"user":"u23","at":"2026-12-10T00:34:46+00:00","country":"Brazil","device":"Linux","failures":0,"score":0.2,"source":"test","status":"open","version":0,"flagged":false}],"options":{"users":[{"user":"u01","name":"Anika Rao","home":"India","usual":"Windows","hour":14},{"user":"u02","name":"Noah Wilson","home":"Singapore","usual":"Windows","hour":0},{"user":"u03","name":"Maya Chen","home":"United Kingdom","usual":"Android","hour":12},{"user":"u04","name":"Ravi Menon","home":"Germany","usual":"macOS","hour":12},{"user":"u05","name":"Sara Kim","home":"United States","usual":"macOS","hour":11},{"user":"u06","name":"Ethan Brooks","home":"Canada","usual":"Linux","hour":5},{"user":"u07","name":"Leah Khan","home":"Australia","usual":"Android","hour":9},{"user":"u08","name":"Arjun Nair","home":"Japan","usual":"Linux","hour":2},{"user":"u09","name":"Zara Ali","home":"France","usual":"Android","hour":9},{"user":"u10","name":"Alex Morgan","home":"Netherlands","usual":"Windows","hour":8},{"user":"u11","name":"Isha Patel","home":"Brazil","usual":"Android","hour":13},{"user":"u12","name":"Theo Cruz","home":"Spain","usual":"Linux","hour":7},{"user":"u13","name":"Nina Roy","home":"India","usual":"macOS","hour":23},{"user":"u14","name":"Sam Rivera","home":"Singapore","usual":"Android","hour":11},{"user":"u15","name":"Meera Shah","home":"United Kingdom","usual":"macOS","hour":12},{"user":"u16","name":"Daniel Park","home":"Germany","usual":"iOS","hour":12},{"user":"u17","name":"Amir Shah","home":"United States","usual":"macOS","hour":14},{"user":"u18","name":"Olivia Hall","home":"Canada","usual":"Android","hour":23},{"user":"u19","name":"Kai Sato","home":"Australia","usual":"Android","hour":19},{"user":"u20","name":"Nora Lee","home":"Japan","usual":"Windows","hour":6},{"user":"u21","name":"Nikhil Das","home":"France","usual":"Windows","hour":10},{"user":"u22","name":"Isla Carter","home":"Netherlands","usual":"iOS","hour":8},{"user":"u23","name":"Lucas Martin","home":"Brazil","usual":"Linux","hour":3},{"user":"u24","name":"Priya Iyer","home":"Spain","usual":"Android","hour":13},{"user":"u25","name":"Vera Singh","home":"India","usual":"iOS","hour":18},{"user":"u26","name":"Oscar Lee","home":"Singapore","usual":"Windows","hour":5},{"user":"u27","name":"Ava Baker","home":"United Kingdom","usual":"Android","hour":18},{"user":"u28","name":"Asha Roy","home":"Germany","usual":"Windows","hour":2},{"user":"u29","name":"Felix Kumar","home":"United States","usual":"Linux","hour":17},{"user":"u30","name":"Emily Tan","home":"Canada","usual":"Linux","hour":13},{"user":"u31","name":"Liam West","home":"Australia","usual":"Windows","hour":15},{"user":"u32","name":"Alia George","home":"Japan","usual":"macOS","hour":6},{"user":"u33","name":"Robin Lane","home":"France","usual":"Windows","hour":3},{"user":"u34","name":"Rohan Bose","home":"Netherlands","usual":"Android","hour":18},{"user":"u35","name":"Ella Scott","home":"Brazil","usual":"Linux","hour":21},{"user":"u36","name":"Aaron Jacob","home":"Spain","usual":"Windows","hour":17},{"user":"u37","name":"Leo Ortiz","home":"India","usual":"Windows","hour":18},{"user":"u38","name":"Kavya Jain","home":"Singapore","usual":"Windows","hour":19},{"user":"u39","name":"Grace Thomas","home":"United Kingdom","usual":"macOS","hour":10},{"user":"u40","name":"Owen Reed","home":"Germany","usual":"iOS","hour":0},{"user":"u41","name":"Harper Miller","home":"United States","usual":"macOS","hour":0},{"user":"u42","name":"Ari Jones","home":"Canada","usual":"Windows","hour":20},{"user":"u43","name":"Rachel David","home":"Australia","usual":"Android","hour":20},{"user":"u44","name":"Adil Ahmed","home":"Japan","usual":"Android","hour":16},{"user":"u45","name":"Dev Joshi","home":"France","usual":"Android","hour":16},{"user":"u46","name":"Clara Lewis","home":"Netherlands","usual":"iOS","hour":15},{"user":"u47","name":"Omar Ali","home":"Brazil","usual":"iOS","hour":6},{"user":"u48","name":"Heidi Wang","home":"Spain","usual":"iOS","hour":14}],"countries":["India","Singapore","United Kingdom","Germany","United States","Canada","Australia","Japan","France","Netherlands","Brazil","Spain"],"devices":["Windows","macOS","Android","iOS","Linux"]}};</script><script>"use strict";
+const $ = id => document.getElementById(id);
+const paths = {
+    pulse: "M2 12h5l3-8 4 16 3-8h5", chart: "M4 20V10m7 10V4m7 16v-7",
+    download: "M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4", plus: "M12 5v14M5 12h14",
+    search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6",
+    close: "M6 6l12 12M18 6 6 18", right: "m9 6 6 6-6 6", left: "m15 6-6 6 6 6",
+    check: "M4 12l5 5L20 6", shield: "m12 2 8 3v6q0 7-8 11-8-4-8-11V5Zm0 5v5m0 4h.01",
+    device: "M3 4h18v13H3Zm5 17h8m-4-4v4", clock: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2",
+    globe: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z",
+    done: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM7.5 12l3 3 6-6",
+    key: "M11 13a5 5 0 1 1-2-2L18 2h4v4h-3v3h-3l-5 5Z",
+    reopen: "M4 11a8 8 0 1 1 2 7M4 5v6h6"
+};
+const icon = name => '<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="' + paths[name] + '"/></svg></i>';
+document.querySelectorAll("[data-icon]").forEach(el => el.outerHTML = icon(el.dataset.icon));
+const pad = n => String(n).padStart(2, "0");
+const pct = n => (100 * n).toFixed(1) + "%";
+const fmt = n => Number(n.toFixed(2)).toString();
+const stamp = e => e.at.slice(8, 10) + " Dec";
+const colors = [["#ebe7ff", "#6045ad"], ["#d9f4f0", "#087567"], ["#e0eeff", "#2664a8"], ["#fce7dd", "#a54f20"], ["#f5e2f1", "#a32b83"]];
+const offline = !!window.VIGIL_DATA;
+const pageSize = 7;
+let report, options, users, data, selected, page = 0, filter = "flagged", timer, busy = false;
+const offlineHistory = {};
+const stateNames = { open: "Open", confirmed: "Confirmed", dismissed: "Dismissed" };
+
+async function request(path, body) {
+    const response = await fetch("/api/" + path, body === undefined ? {} : {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+    });
+    const json = await response.json();
+    if (!response.ok)
+        throw new Error(json.error || "Request failed");
+    return json;
+}
+
+function toast(text) {
+    clearTimeout(timer);
+    $("toast").textContent = text;
+    $("toast").hidden = false;
+    timer = setTimeout(() => $("toast").hidden = true, 3600);
+}
+
+function avatar(user) {
+    const [bg, fg] = colors[(Number(user.user.slice(1)) - 1) % colors.length];
+    return '<span class="avatar" style="background:' + bg + ';color:' + fg + '">' + user.name.split(" ").map(x => x[0]).join("") + '</span>';
+}
+
+function riskClass(e) { return !e.flagged ? "" : e.score >= 75 ? "critical" : "elevated"; }
+
+function tag(text, cls = "") { return '<span class="tag ' + cls + '"><b class="dot"></b>' + text + '</span>'; }
+
+function metric(label, value, note, img) {
+    return '<div class="metric"><div class="metric-label">' + icon(img) + label + '</div><strong>' + value + '</strong><small>' + note + '</small></div>';
+}
+
+function summary() {
+    const flagged = data.filter(e => e.flagged).length;
+    const reviewed = data.filter(e => e.status !== "open").length;
+    const bins = Array.from({ length: 42 }, () => [0, 0]);
+    for (const e of data) {
+        const i = (Number(e.at.slice(8, 10)) - 10) * 6 + Math.floor(Number(e.at.slice(11, 13)) / 4);
+        bins[i][0]++;
+        if (e.flagged)
+            bins[i][1]++;
+    }
+    const peak = Math.max(...bins.map(x => x[0]));
+    let bars = "", ticks = "";
+    for (let day = 0; day < 7; day++) {
+        ticks += '<span>' + (10 + day) + ' Dec</span>';
+        bars += "<div>";
+        for (let k = 0; k < 6; k++) {
+            const [count, flags] = bins[day * 6 + k];
+            const title = (10 + day) + " Dec, " + pad(k * 4) + ":00 UTC · " + count + " events · " + flags + " flagged";
+            bars += '<span title="' + title + '" style="height:' + 100 * count / peak + '%"><em style="height:' + 100 * flags / Math.max(count, 1) + '%"></em></span>';
+        }
+        bars += "</div>";
+    }
+    $("summary").innerHTML = metric("Total sign-ins", data.length.toLocaleString("en-US"), Object.keys(users).length + " accounts", "pulse") +
+        metric("Flagged", flagged, pct(flagged / data.length) + " of sign-ins", "shield") +
+        metric("Reviewed", reviewed, data.filter(e => e.flagged && e.status === "open").length + " flags pending", "done") +
+        '<div class="volume"><div class="line"><strong>Sign-in volume</strong><div class="legend"><b></b>Unflagged <b></b>Flagged</div></div><div class="bars" aria-label="Sign-ins by four-hour interval">' + bars + '</div><div class="ticks">' + ticks + '</div></div>';
+}
+
+function filtered(mode = filter) {
+    const q = $("search").value.toLowerCase().trim();
+    const exactId = /^ev-\d+$/.test(q);
+    return data.filter(e => (mode === "all" || (mode === "flagged" ? e.flagged && e.status === "open" : e.status !== "open"))
+        && (exactId ? q === "ev-" + e.id :
+            [users[e.user].name, e.device, e.country, e.user, "EV-" + e.id, e.status].join(" ").toLowerCase().includes(q)));
+}
+
+function renderQueue() {
+    const matches = filtered();
+    const total = matches.length;
+    const maxPage = Math.max(0, Math.ceil(total / pageSize) - 1);
+    page = Math.min(maxPage, Math.max(0, page));
+    const shown = matches.slice(page * pageSize, (page + 1) * pageSize);
+    if (!shown.some(e => e.id === selected))
+        selected = shown[0]?.id;
+    $("filters").innerHTML = [["flagged", "Flagged"], ["all", "All events"], ["reviewed", "Reviewed"]].map(([k, l]) => '<button data-filter="' + k + '" class="' + (k === filter ? "active" : "") + '" aria-pressed="' + (k === filter) + '">' + l + ' <span>' + filtered(k).length + '</span></button>').join("");
+    $("rows").innerHTML = shown.map(e => {
+        const u = users[e.user];
+        return '<tr data-id="' + e.id + '" class="' + (selected === e.id ? "selected" : "") + '"><td><div class="person">' + avatar(u) +
+            '<div><button aria-label="View ' + u.name + ', event ' + e.id + '">' + u.name + '</button><small>' + e.device + (e.source === "simulation" ? " · Simulated" : e.status === "open" ? "" : " · " + stateNames[e.status]) + '</small></div></div></td>' +
+            '<td class="location">' + e.country + '</td><td>' + tag(fmt(e.score), riskClass(e)) + '</td><td>' + e.at.slice(11, 16) + '<small>' + stamp(e) + '</small></td><td>' + icon("right") + '</td></tr>';
+    }).join("") || '<tr><td colspan="5" class="empty">No matching sign-ins. Try a different filter.</td></tr>';
+    $("pager").innerHTML = '<span>' + (total ? page * pageSize + 1 : 0) + '–' + (page * pageSize + shown.length) + ' of ' + total + ' events</span><div><button class="icon" aria-label="Previous page" data-step="-1" ' + (page === 0 ? "disabled" : "") + '>' + icon("left") + '</button><button class="icon" aria-label="Next page" data-step="1" ' + (page === maxPage ? "disabled" : "") + '>' + icon("right") + '</button></div>';
+    $("export").disabled = !total;
+    detail();
+}
+
+function signalValues(e) {
+    const u = users[e.user], delta = Math.abs(u.hour - Number(e.at.slice(11, 13)));
+    return [+(u.usual !== e.device), +(u.home !== e.country), +(Math.min(delta, 24 - delta) >= 6), Math.min(e.failures, 6) / 6];
+}
+
+async function detail() {
+    const e = data.find(x => x.id === selected);
+    if (!e) {
+        $("detail").innerHTML = '<div class="empty">Select an event to inspect its risk score.</div>';
+        return;
+    }
+    const u = users[e.user], values = signalValues(e), open = e.status === "open";
+    const icons = ["device", "globe", "clock", "key"];
+    const notes = [e.device + " instead of " + u.usual, e.country + " instead of " + u.home,
+        e.at.slice(11, 16) + " UTC · usual hour " + pad(u.hour) + ":00", e.failures + " in the previous 15 minutes"];
+    const signals = values.map((v, i) => v ? '<div class="signal">' + icon(icons[i]) + '<div><strong>' + report.features[i] + '</strong><p>' + notes[i] + '</p></div><b title="Contribution in log-odds">+' + (v * report.weights[i + 1]).toFixed(2) + '</b></div>' : "").join("");
+    const status = open ? tag(e.flagged ? "Flagged" : "Routine", riskClass(e)) : tag(stateNames[e.status], "neutral");
+    const review = open ? '<button data-action="dismissed">' + icon("close") + 'Dismiss</button><button class="primary" data-action="confirmed">' + icon("check") + 'Confirm risk</button>' : '<button data-action="open">' + icon("reopen") + 'Reopen review</button>';
+    $("detail").innerHTML = '<div class="line"><h2>Event details</h2><span class="eventid">EV-' + e.id + '</span></div><div class="person">' + avatar(u) + '<div><strong>' + u.name + '</strong><small>' + stamp(e) + ' · ' + e.at.slice(11, 16) + ' UTC</small></div>' + status + '</div>' +
+        '<div class="risk"><div class="line"><b>Risk score</b><div><strong>' + fmt(e.score) + '</strong><small>/ 100</small></div></div><div class="track"><div class="' + (e.flagged ? (e.score >= 75 ? "high" : "medium") : "") + '" style="width:' + e.score + '%"></div><b style="left:' + report.threshold + '%"></b></div><p>' + (e.flagged ? "Above or at" : "Below") + ' the ' + report.threshold + '-point alert threshold</p></div>' +
+        '<h3>Risk factors</h3>' + (signals || '<p>No unusual signals relative to this profile.</p>') +
+        '<details><summary>How this score works</summary><p>' + e.device + ' · ' + e.country + ' · ' + e.failures + ' prior failures. The numbers above add to a base of ' + report.weights[0].toFixed(2) + ' in log-odds. A sigmoid turns the sum into a 0–100 score. The model only learned synthetic patterns.</p><p><a href="#model">Explore the model report →</a></p></details>' +
+        (e.version ? '<details><summary>Review history (' + e.version + ')</summary><div id="history"></div></details>' : "") +
+        '<div id="review">' + review + '</div>';
+    if (e.version) {
+        const target = $("history");
+        try {
+            const history = offline ? offlineHistory[e.id] : (await request("events/" + e.id)).history;
+            target.innerHTML = history.map(h => '<p>' + stateNames[h.status] + ' · ' + h.at.slice(0, 19).replace("T", " ") + ' UTC</p>').join("");
+        }
+        catch {
+            target.textContent = "Could not load history.";
+        }
+    }
+}
+
+async function review(status) {
+    if (busy)
+        return;
+    const e = data.find(x => x.id === selected);
+    if (!e)
+        return;
+    busy = true;
+    try {
+        if (offline) {
+            e.status = status;
+            e.version++;
+            (offlineHistory[e.id] ||= []).push({ status, at: new Date().toISOString() });
+        }
+        else
+            Object.assign(e, await request("events/" + e.id + "/review", { status, version: e.version }));
+        toast("EV-" + e.id + " · " + stateNames[status] + (status === "open" ? " again" : ""));
+        summary();
+        renderQueue();
+    }
+    catch (err) {
+        toast(err.message);
+        if (!offline) {
+            data = await request("events");
+            summary();
+            renderQueue();
+        }
+    }
+    finally {
+        busy = false;
+    }
+}
+
+function syncUser() {
+    const u = users[$("user").value];
+    $("country").value = u.home;
+    $("device").value = u.usual;
+    $("hour").value = u.hour;
+    $("failures").value = 0;
+    $("usual").textContent = "Usual pattern · " + u.home + " / " + u.usual + " / " + pad(u.hour) + ":00 UTC";
+}
+
+function option(v, label = v) { return '<option value="' + v + '">' + label + '</option>'; }
+
+function initForm() {
+    $("user").innerHTML = options.users.map(u => option(u.user, u.name)).join("");
+    $("country").innerHTML = options.countries.map(x => option(x)).join("");
+    $("device").innerHTML = options.devices.map(x => option(x)).join("");
+    $("hour").innerHTML = Array.from({ length: 24 }, (_, i) => option(i, pad(i) + ":00")).join("");
+    $("user").onchange = syncUser;
+    $("simulate").onclick = () => { syncUser(); $("formError").textContent = ""; $("dialog").showModal(); };
+    $("close").onclick = () => $("dialog").close();
+    $("unusual").onclick = () => {
+        const u = users[$("user").value];
+        $("country").value = options.countries.find(x => x !== u.home);
+        $("device").value = options.devices.find(x => x !== u.usual);
+        $("hour").value = (u.hour + 10) % 24;
+        $("failures").value = 4;
+    };
+    $("form").onsubmit = async (ev) => {
+        ev.preventDefault();
+        if (busy)
+            return;
+        busy = true;
+        try {
+            const fields = Object.fromEntries(new FormData(ev.target));
+            fields.hour = Number(fields.hour);
+            fields.failures = Number(fields.failures);
+            let row;
+            if (offline) {
+                row = { ...fields, id: data[0].id + 1, source: "simulation", status: "open", version: 0, at: "2026-12-16T" + pad(fields.hour) + ":00:00+00:00" };
+                const z = signalValues(row).reduce((sum, v, i) => sum + v * report.weights[i + 1], report.weights[0]);
+                row.score = Number((100 / (1 + Math.exp(-z))).toFixed(2));
+                row.flagged = row.score >= report.threshold;
+            }
+            else
+                row = await request("events", fields);
+            data.unshift(row);
+            selected = row.id;
+            page = 0;
+            filter = row.flagged ? "flagged" : "all";
+            $("dialog").close();
+            $("search").value = "";
+            summary();
+            renderQueue();
+            toast("Simulation scored " + fmt(row.score) + " / 100");
+            focusDetail();
+        }
+        catch (error) {
+            $("formError").textContent = error.message;
+        }
+        finally {
+            busy = false;
+        }
+    };
+}
+
+function focusDetail() {
+    if (window.innerWidth <= 850) {
+        $("detail").focus();
+        $("detail").scrollIntoView({block: "start"});
+    }
+}
+
+function exportCSV() {
+    const lines = [["id", "account", "time_utc", "country", "device", "failures", "score", "flagged", "status", "source"]];
+    for (const e of filtered())
+        lines.push([e.id, users[e.user].name, e.at, e.country, e.device, e.failures, e.score, e.flagged, e.status, e.source]);
+    const csv = lines.map(row => row.map(c => '"' + String(c).replaceAll('"', '""') + '"').join(",")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    a.download = "vigil-" + filter + ".csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function reportPage() {
+    const { threshold, sizes, weights, features } = report;
+    const strength = Math.max(...weights.slice(1).map(Math.abs));
+    $("modelBody").innerHTML = '<div class="report-grid"><article class="card"><h2>Threshold explorer</h2><p>Try a different cutoff on the ' + sizes[2] + ' held-out sign-ins. The queue still uses ' + threshold + '. Review decisions and simulations never change this test set.</p>' +
+        '<h3 class="line"><label for="cut">Alert threshold &nbsp; <output id="cutValue"></output></label><button id="reset" class="textlink">Reset to ' + threshold + '</button></h3><input type="range" min="1" max="99" id="cut" value="' + threshold + '"><div id="scores" aria-live="polite"></div></article>' +
+        '<article class="card"><h2>How the model learns</h2><p>We simulate 48 fictional accounts with a typical device, country and active hour. Ordinary sign-ins can look unusual, and anomalies can look routine.</p><div class="split">' + ["Training", "Validation", "Test"].map((n, i) => '<span>' + n + '<strong>' + sizes[i] + '</strong>' + (i === 0 ? '5 Nov – 2 Dec' : i === 1 ? '3–9 Dec' : '10–16 Dec') + '</span>').join("") +
+        '</div><p>Training fits the weights. Validation selects the cutoff with the highest F1 score. Test results measure performance on the final week.</p><h3>Learned weights</h3>' +
+        features.map((f, i) => '<div class="coef"><span class="line">' + f + '<b>' + weights[i + 1].toFixed(2) + '</b></span><div><em style="width:' + Math.abs(weights[i + 1]) / strength * 100 + '%"></em></div></div>').join("") +
+        '<p>Each weight adds to the base log-odds of ' + weights[0].toFixed(2) + '. Failures are divided by six and capped at one. An unusual hour is six or more hours from the usual hour, accounting for midnight.</p></article></div>';
+    $("cut").oninput = updateReport;
+    $("reset").onclick = () => { $("cut").value = threshold; updateReport(); };
+    updateReport();
+}
+
+function updateReport() {
+    const t = Number($("cut").value), m = report.curve[t - 1], b = report.baseline;
+    $("cutValue").textContent = t + " / 100";
+    const stat = (num, name) => '<div><strong>' + pct(num) + '</strong><span>' + name + '</span></div>';
+    const cell = (num, name, warn = false) => '<div class="' + (warn ? "warn" : "") + '"><strong>' + num + '</strong>' + name + '</div>';
+    $("scores").innerHTML = '<div class="statrow">' + stat(m.precision, "Precision") + stat(m.recall, "Recall") + stat(m.f1, "F1 score") + '</div>' +
+        '<div class="matrix">' + cell(m.tp, "Anomalies caught") + cell(m.fp, "False alarms", true) + cell(m.fn, "Anomalies missed", true) + cell(m.tn, "Correctly cleared") + '</div>' +
+        '<p>At this cutoff, ' + (m.tp + m.fp) + ' events need review. The model catches ' + m.tp + ' of ' + (m.tp + m.fn) + ' anomalies.</p><h3>Simple rule comparison</h3><p>Flagging every sign-in with at least three prior failures catches ' + b.tp + ' anomalies and raises ' + b.fp + ' false alarms (F1 ' + pct(b.f1) + '). These results apply only to this synthetic dataset.</p>';
+}
+
+function route() {
+    const model = location.hash === "#model";
+    $("activity").hidden = model;
+    $("model").hidden = !model;
+    $("navA").classList.toggle("active", !model);
+    $("navM").classList.toggle("active", model);
+    document.title = "Vigil · " + (model ? "Model report" : "Sign-in activity");
+    window.scrollTo(0, 0);
+}
+
+async function start() {
+    if (offline) {
+        ({ report, options, events: data } = window.VIGIL_DATA);
+        $("mode").innerHTML = "<b></b>Offline demo";
+        $("storage").textContent = "Session only · Reload to reset";
+    }
+    else {
+        [report, options, data] = await Promise.all(["report", "options", "events"].map(x => request(x)));
+        $("storage").textContent = "Saved locally in SQLite";
+    }
+    users = Object.fromEntries(options.users.map(u => [u.user, u]));
+    $("filters").onclick = e => {
+        const b = e.target.closest("[data-filter]");
+        if (!b)
+            return;
+        filter = b.dataset.filter;
+        page = 0;
+        selected = null;
+        renderQueue();
+    };
+    $("pager").onclick = e => {
+        const b = e.target.closest("[data-step]");
+        if (!b)
+            return;
+        page += Number(b.dataset.step);
+        renderQueue();
+    };
+    $("rows").onclick = e => {
+        const row = e.target.closest("[data-id]");
+        if (!row)
+            return;
+        selected = Number(row.dataset.id);
+        $("rows").querySelectorAll("tr").forEach(r => r.classList.toggle("selected", r === row));
+        detail();
+        focusDetail();
+    };
+    $("detail").onclick = e => { const b = e.target.closest("[data-action]"); if (b)
+        review(b.dataset.action); };
+    $("search").oninput = () => { page = 0; renderQueue(); };
+    $("export").onclick = exportCSV;
+    initForm();
+    summary();
+    renderQueue();
+    reportPage();
+    $("load").hidden = true;
+    window.addEventListener("hashchange", route);
+    route();
+}
+start().catch(err => { $("load").textContent = "Unable to load Vigil. " + err.message + " Start python3 app.py or use the standalone demo."; });
+</script>
+</body>
+</html>
